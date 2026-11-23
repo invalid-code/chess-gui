@@ -1,4 +1,4 @@
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import pygame as pg
 from pygame.event import Event
@@ -24,27 +24,6 @@ class Square(pg.sprite.Sprite):
         self.rank = 9 - rank
 
 
-class Squares(pg.sprite.Group[Square]):
-    def __init__(self) -> None:
-        super().__init__()
-        for rank in range(1, 9):
-            for file in range(1, 9):
-                if rank % 2 == 0:
-                    if file % 2 == 0:
-                        self.add(
-                            Square(self, fill=(255, 255, 255), file=file, rank=rank)
-                        )
-                    else:
-                        self.add(Square(self, fill=(0, 0, 0), file=file, rank=rank))
-                else:
-                    if file % 2 == 0:
-                        self.add(Square(self, fill=(0, 0, 0), file=file, rank=rank))
-                    else:
-                        self.add(
-                            Square(self, fill=(255, 255, 255), file=file, rank=rank)
-                        )
-
-
 class Pawn(pg.sprite.Sprite):
     def __init__(
         self,
@@ -52,11 +31,13 @@ class Pawn(pg.sprite.Sprite):
         image_file: str = "",
         file: int = 1,
         rank: int = 1,
+        is_white: bool = False,
     ) -> None:
         super().__init__(*groups)
         self.file = file
         self.rank = rank
         self.first_move = True
+        self.is_white = is_white
         self.image = pg.image.load(image_file).convert_alpha()
         self.image = pg.transform.scale(self.image, (50, 50))
         self.rect = self.image.get_rect()
@@ -78,9 +59,10 @@ class Pawn(pg.sprite.Sprite):
         self.rect.top = (8 - self.rank) * 50
 
     def allowed_take(self, move_file: int, move_rank: int) -> bool:
-        return move_rank == self.rank + 1 and (
-            move_file - 1 == self.file or move_file + 1 == self.file
-        )
+        return (
+            (self.is_white and move_rank == self.rank + 1)
+            or (not self.is_white and move_rank == self.rank - 1)
+        ) and (move_file - 1 == self.file or move_file + 1 == self.file)
 
 
 class Knight(pg.sprite.Sprite):
@@ -200,7 +182,14 @@ class Rook(pg.sprite.Sprite):
 
 
 class Queen(Rook, Bishop):
-    def __init__(self, image_file: str, file: int, rank: int) -> None:
+    def __init__(
+        self,
+        *groups: pg.sprite.AbstractGroup[Any],
+        image_file: str = "",
+        file: int = 1,
+        rank: int = 1,
+    ) -> None:
+        pg.sprite.Sprite.__init__(self, *groups)
         self.file = file
         self.rank = rank
         self.image = pg.image.load(image_file).convert_alpha()
@@ -208,7 +197,6 @@ class Queen(Rook, Bishop):
         self.rect = self.image.get_rect()
         self.rect.left = (self.file - 1) * 50
         self.rect.top = (8 - self.rank) * 50
-        self.is_taken = False
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
         return Rook.allowed_move(self, move_file, move_rank) or Bishop.allowed_move(
@@ -225,8 +213,15 @@ class Queen(Rook, Bishop):
         return self.allowed_move(move_file, move_rank)
 
 
-class King(Rook, Bishop):
-    def __init__(self, image_file: str, file: int, rank: int) -> None:
+class King(pg.sprite.Sprite):
+    def __init__(
+        self,
+        *groups: pg.sprite.AbstractGroup[Any],
+        image_file: str = "",
+        file: int = 1,
+        rank: int = 1,
+    ) -> None:
+        super().__init__(*groups)
         self.file = file
         self.rank = rank
         self.image = pg.image.load(image_file).convert_alpha()
@@ -236,12 +231,7 @@ class King(Rook, Bishop):
         self.rect.top = (8 - self.rank) * 50
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
-        return (
-            abs(move_file - self.file) <= 1 and abs(move_rank - self.rank) <= 1
-        ) and (
-            Rook.allowed_move(self, move_file, move_rank)
-            or Bishop.allowed_move(self, move_file, move_rank)
-        )
+        return abs(move_file - self.file) <= 1 and abs(move_rank - self.rank) <= 1
 
     def move(self, move_file: int, move_rank: int) -> None:
         self.file = move_file
@@ -253,16 +243,59 @@ class King(Rook, Bishop):
         return self.allowed_move(move_file, move_rank)
 
 
-class WhitePawns(pg.sprite.Group[Pawn]):
+if TYPE_CHECKING:
+    _SquareGroupBase = pg.sprite.Group[Square]
+    _PawnGroupBase = pg.sprite.Group[Pawn]
+    _KnightGroupBase = pg.sprite.Group[Knight]
+    _BishopGroupBase = pg.sprite.Group[Bishop]
+    _RookGroupBase = pg.sprite.Group[Rook]
+    _QueenGroupBase = pg.sprite.Group[Queen]
+else:
+    _SquareGroupBase = pg.sprite.Group
+    _PawnGroupBase = pg.sprite.Group
+    _KnightGroupBase = pg.sprite.Group
+    _BishopGroupBase = pg.sprite.Group
+    _RookGroupBase = pg.sprite.Group
+    _QueenGroupBase = pg.sprite.Group
+
+
+class Squares(_SquareGroupBase):
+    def __init__(self) -> None:
+        super().__init__()
+        for rank in range(1, 9):
+            for file in range(1, 9):
+                if rank % 2 == 0:
+                    if file % 2 == 0:
+                        self.add(
+                            Square(self, fill=(255, 255, 255), file=file, rank=rank)
+                        )
+                    else:
+                        self.add(Square(self, fill=(0, 0, 0), file=file, rank=rank))
+                else:
+                    if file % 2 == 0:
+                        self.add(Square(self, fill=(0, 0, 0), file=file, rank=rank))
+                    else:
+                        self.add(
+                            Square(self, fill=(255, 255, 255), file=file, rank=rank)
+                        )
+
+
+class WhitePawns(_PawnGroupBase):
     def __init__(self) -> None:
         super().__init__()
         for file in range(1, 9):
             self.add(
-                Pawn(self, image_file="assets/w_pawn_png_128px.png", file=file, rank=2)
+                Pawn(
+                    self,
+                    image_file="assets/w_pawn_png_128px.png",
+                    file=file,
+                    rank=2,
+                    is_white=True,
+                )
             )
 
 
-class WhiteKnights(pg.sprite.Group[Knight]):
+class WhiteKnights(_KnightGroupBase):
     def __init__(self) -> None:
         super().__init__()
         for file in [2, 7]:
@@ -271,9 +304,14 @@ class WhiteKnights(pg.sprite.Group[Knight]):
                     self, image_file="assets/w_knight_png_128px.png", file=file, rank=1
                 )
             )
+        self.add(
+            Knight(
+                self, image_file="assets/w_knight_png_128px.png", file=4, rank=5
+            )
+        )
 
 
-class WhiteBishops(pg.sprite.Group[Bishop]):
+class WhiteBishops(_BishopGroupBase):
     def __init__(self) -> None:
         super().__init__()
         for file in [3, 6]:
@@ -284,7 +322,7 @@ class WhiteBishops(pg.sprite.Group[Bishop]):
             )
 
 
-class WhiteRooks(pg.sprite.Group[Rook]):
+class WhiteRooks(_RookGroupBase):
     def __init__(self) -> None:
         super().__init__()
         for file in [1, 8]:
@@ -293,16 +331,28 @@ class WhiteRooks(pg.sprite.Group[Rook]):
             )
 
 
-class BlackPawns(pg.sprite.Group[Pawn]):
+class WhiteQueens(_QueenGroupBase):
+    def __init__(self) -> None:
+        super().__init__()
+        self.add(Queen(self, image_file="assets/w_queen_png_128px.png", file=4, rank=1))
+
+
+class BlackPawns(_PawnGroupBase):
     def __init__(self) -> None:
         super().__init__()
         for file in range(1, 9):
             self.add(
-                Pawn(self, image_file="assets/b_pawn_png_128px.png", file=file, rank=7)
+                Pawn(
+                    self,
+                    image_file="assets/b_pawn_png_128px.png",
+                    file=file,
+                    rank=7,
+                    is_white=False,
+                )
             )
 
 
-class BlackKnights(pg.sprite.Group[Knight]):
+class BlackKnights(_KnightGroupBase):
     def __init__(self) -> None:
         super().__init__()
         for file in [2, 7]:
@@ -313,7 +363,7 @@ class BlackKnights(pg.sprite.Group[Knight]):
             )
 
 
-class BlackBishops(pg.sprite.Group[Bishop]):
+class BlackBishops(_BishopGroupBase):
     def __init__(self) -> None:
         super().__init__()
         for file in [3, 6]:
@@ -324,7 +374,7 @@ class BlackBishops(pg.sprite.Group[Bishop]):
             )
 
 
-class BlackRooks(pg.sprite.Group[Rook]):
+class BlackRooks(_RookGroupBase):
     def __init__(self) -> None:
         super().__init__()
         for file in [1, 8]:
@@ -333,9 +383,15 @@ class BlackRooks(pg.sprite.Group[Rook]):
             )
 
 
+class BlackQueens(_QueenGroupBase):
+    def __init__(self) -> None:
+        super().__init__()
+        self.add(Queen(self, image_file="assets/b_queen_png_128px.png", file=4, rank=8))
+
+
 Piece = Pawn | Knight | Bishop | Rook | Queen | King
 TakeablePiece = Pawn | Knight | Bishop | Rook | Queen
-TakeablePieceGroup = BlackPawns | BlackKnights | BlackBishops | BlackRooks
+TakeablePieceGroup = BlackPawns | BlackKnights | BlackBishops | BlackRooks | BlackQueens
 
 
 def check_horizontal(
@@ -344,7 +400,7 @@ def check_horizontal(
     white_knights: WhiteKnights,
     white_bishops: WhiteBishops,
     white_rooks: WhiteRooks,
-    white_queen: Queen,
+    white_queens: WhiteQueens,
     white_king: King,
     move_file: int,
     move_rank: int,
@@ -380,10 +436,14 @@ def check_horizontal(
             ):
                 is_moving_blocked = True
                 break
-        if white_queen.rank == move_rank and (
-            white_queen.file < move_file and selected_piece.file < white_queen.file
-        ):
-            is_moving_blocked = True
+        for white_queen in white_queens:
+            if selected_piece == white_queen:
+                continue
+            if white_queen.rank == move_rank and (
+                white_queen.file < move_file and selected_piece.file < white_queen.file
+            ):
+                is_moving_blocked = True
+                break
         if white_king.rank == move_rank and (
             white_king.file < move_file and selected_piece.file < white_king.file
         ):
@@ -418,10 +478,14 @@ def check_horizontal(
             ):
                 is_moving_blocked = True
                 break
-        if white_queen.rank == move_rank and (
-            white_queen.file > move_file and selected_piece.file > white_queen.file
-        ):
-            is_moving_blocked = True
+        for white_queen in white_queens:
+            if selected_piece == white_queen:
+                continue
+            if white_queen.rank == move_rank and (
+                white_queen.file > move_file and selected_piece.file > white_queen.file
+            ):
+                is_moving_blocked = True
+                break
         if white_king.rank == move_rank and (
             white_king.file > move_file and selected_piece.file > white_king.file
         ):
@@ -435,7 +499,7 @@ def check_vertical(
     white_knights: WhiteKnights,
     white_bishops: WhiteBishops,
     white_rooks: WhiteRooks,
-    white_queen: Queen,
+    white_queens: WhiteQueens,
     white_king: King,
     move_file: int,
     move_rank: int,
@@ -471,10 +535,14 @@ def check_vertical(
             ):
                 is_moving_blocked = True
                 break
-        if white_queen.file == move_file and (
-            white_queen.rank < move_rank and selected_piece.rank < white_queen.rank
-        ):
-            is_moving_blocked = True
+        for white_queen in white_queens:
+            if selected_piece == white_queen:
+                continue
+            if white_queen.file == move_file and (
+                white_queen.rank < move_rank and selected_piece.rank < white_queen.rank
+            ):
+                is_moving_blocked = True
+                break
         if white_king.file == move_file and (
             white_king.rank < move_rank and selected_piece.rank < white_king.rank
         ):
@@ -509,10 +577,14 @@ def check_vertical(
             ):
                 is_moving_blocked = True
                 break
-        if white_queen.file == move_file and (
-            white_queen.rank > move_rank and selected_piece.rank > white_queen.rank
-        ):
-            is_moving_blocked = True
+        for white_queen in white_queens:
+            if selected_piece == white_queen:
+                continue
+            if white_queen.file == move_file and (
+                white_queen.rank > move_rank and selected_piece.rank > white_queen.rank
+            ):
+                is_moving_blocked = True
+                break
         if white_king.file == move_file and (
             white_king.rank > move_rank and selected_piece.rank > white_king.rank
         ):
@@ -526,7 +598,7 @@ def check_lower_left(
     white_knights: WhiteKnights,
     white_bishops: WhiteBishops,
     white_rooks: WhiteRooks,
-    white_queen: Queen,
+    white_queens: WhiteQueens,
     white_king: King,
     move_file: int,
     move_rank: int,
@@ -562,11 +634,13 @@ def check_lower_left(
         ):
             is_moving_blocked = True
             break
-    if (white_queen.rank < move_rank and white_queen.file > move_file) and (
-        selected_piece.rank < white_queen.rank
-        and selected_piece.file > white_queen.file
-    ):
-        is_moving_blocked = True
+    for white_queen in white_queens:
+        if (white_queen.rank < move_rank and white_queen.file > move_file) and (
+            selected_piece.rank < white_queen.rank
+            and selected_piece.file > white_queen.file
+        ):
+            is_moving_blocked = True
+            break
     if (white_king.rank < move_rank and white_king.file > move_file) and (
         selected_piece.rank < white_king.rank and selected_piece.file > white_king.file
     ):
@@ -580,7 +654,7 @@ def check_upper_left(
     white_knights: WhiteKnights,
     white_bishops: WhiteBishops,
     white_rooks: WhiteRooks,
-    white_queen: Queen,
+    white_queens: WhiteQueens,
     white_king: King,
     move_file: int,
     move_rank: int,
@@ -616,11 +690,13 @@ def check_upper_left(
         ):
             is_moving_blocked = True
             break
-    if (white_queen.rank > move_rank and white_queen.file < move_file) and (
-        selected_piece.rank > white_queen.rank
-        and selected_piece.file < white_queen.file
-    ):
-        is_moving_blocked = True
+    for white_queen in white_queens:
+        if (white_queen.rank > move_rank and white_queen.file < move_file) and (
+            selected_piece.rank > white_queen.rank
+            and selected_piece.file < white_queen.file
+        ):
+            is_moving_blocked = True
+            break
     if (white_king.rank > move_rank and white_king.file < move_file) and (
         selected_piece.rank > white_king.rank and selected_piece.file < white_king.file
     ):
@@ -634,7 +710,7 @@ def check_lower_right(
     white_knights: WhiteKnights,
     white_bishops: WhiteBishops,
     white_rooks: WhiteRooks,
-    white_queen: Queen,
+    white_queens: WhiteQueens,
     white_king: King,
     move_file: int,
     move_rank: int,
@@ -670,11 +746,13 @@ def check_lower_right(
         ):
             is_moving_blocked = True
             break
-    if (white_queen.rank > move_rank and white_queen.file > move_file) and (
-        selected_piece.rank > white_queen.rank
-        and selected_piece.file > white_queen.file
-    ):
-        is_moving_blocked = True
+    for white_queen in white_queens:
+        if (white_queen.rank > move_rank and white_queen.file > move_file) and (
+            selected_piece.rank > white_queen.rank
+            and selected_piece.file > white_queen.file
+        ):
+            is_moving_blocked = True
+            break
     if (white_king.rank > move_rank and white_king.file > move_file) and (
         selected_piece.rank > white_king.rank and selected_piece.file > white_king.file
     ):
@@ -688,7 +766,7 @@ def check_upper_right(
     white_knights: WhiteKnights,
     white_bishops: WhiteBishops,
     white_rooks: WhiteRooks,
-    white_queen: Queen,
+    white_queens: WhiteQueens,
     white_king: King,
     move_file: int,
     move_rank: int,
@@ -724,11 +802,13 @@ def check_upper_right(
         ):
             is_moving_blocked = True
             break
-    if (white_queen.rank < move_rank and white_queen.file < move_file) and (
-        selected_piece.rank < white_queen.rank
-        and selected_piece.file < white_queen.file
-    ):
-        is_moving_blocked = True
+    for white_queen in white_queens:
+        if (white_queen.rank < move_rank and white_queen.file < move_file) and (
+            selected_piece.rank < white_queen.rank
+            and selected_piece.file < white_queen.file
+        ):
+            is_moving_blocked = True
+            break
     if (white_king.rank < move_rank and white_king.file < move_file) and (
         selected_piece.rank < white_king.rank and selected_piece.file < white_king.file
     ):
@@ -741,7 +821,7 @@ def select_piece(
     white_knights: WhiteKnights,
     white_bishops: WhiteBishops,
     white_rooks: WhiteRooks,
-    white_queen: Queen,
+    white_queens: WhiteQueens,
     white_king: King,
     event: Event,
 ) -> Piece | None:
@@ -762,8 +842,10 @@ def select_piece(
         if white_rook.rect.collidepoint(event.pos):
             selected_piece = white_rook
             break
-    if white_queen.rect.collidepoint(event.pos):
-        selected_piece = white_queen
+    for white_queen in white_queens:
+        if white_queen.rect.collidepoint(event.pos):
+            selected_piece = white_queen
+            break
     if white_king.rect.collidepoint(event.pos):
         selected_piece = white_king
     return selected_piece
@@ -774,7 +856,7 @@ def check_is_check(
     white_knights: WhiteKnights,
     white_bishops: WhiteBishops,
     white_rooks: WhiteRooks,
-    white_queen: Queen,
+    white_queens: WhiteQueens,
     black_king: King,
 ) -> bool:
     is_check = False
@@ -794,8 +876,10 @@ def check_is_check(
         if white_rook.allowed_take(black_king.file, black_king.rank):
             is_check = True
             break
-    if white_queen.allowed_take(black_king.file, black_king.rank):
-        is_check = True
+    for white_queen in white_queens:
+        if white_queen.allowed_take(black_king.file, black_king.rank):
+            is_check = True
+            break
     return is_check
 
 
@@ -805,7 +889,7 @@ def check_pawn_blocked(
     white_knights: WhiteKnights,
     white_bishops: WhiteBishops,
     white_rooks: WhiteRooks,
-    white_queen: Queen,
+    white_queens: WhiteQueens,
     white_king: King,
     move_file: int,
 ):
@@ -813,7 +897,7 @@ def check_pawn_blocked(
     for white_pawn in white_pawns:
         if selected_piece == white_pawn:
             continue
-        if white_pawn.file == move_file or white_pawn.rank > selected_piece.rank:
+        if white_pawn.file == move_file and white_pawn.rank > selected_piece.rank:
             is_moving_blocked = True
             break
     for white_knight in white_knights:
@@ -828,8 +912,10 @@ def check_pawn_blocked(
         if white_rook.file == move_file and white_rook.rank > selected_piece.rank:
             is_moving_blocked = True
             break
-    if white_queen.file == move_file and white_queen.rank > selected_piece.rank:
-        is_moving_blocked = True
+    for white_queen in white_queens:
+        if white_queen.file == move_file and white_queen.rank > selected_piece.rank:
+            is_moving_blocked = True
+            break
     if white_king.file == move_file and white_king.rank > selected_piece.rank:
         is_moving_blocked = True
     return is_moving_blocked
@@ -840,7 +926,7 @@ def check_moving_occupied(
     white_knights: WhiteKnights,
     white_bishops: WhiteBishops,
     white_rooks: WhiteRooks,
-    white_queen: Queen,
+    white_queens: WhiteQueens,
     white_king: King,
     event: Event,
 ):
@@ -861,8 +947,10 @@ def check_moving_occupied(
         if white_rook.rect.collidepoint(event.pos):
             is_moving_occupied = True
             break
-    if white_queen.rect.collidepoint(event.pos):
-        is_moving_occupied = True
+    for white_queen in white_queens:
+        if white_queen.rect.collidepoint(event.pos):
+            is_moving_occupied = True
+            break
     if white_king.rect.collidepoint(event.pos):
         is_moving_occupied = True
     return is_moving_occupied
@@ -873,7 +961,7 @@ def check_taken(
     black_knights: BlackKnights,
     black_bishops: BlackBishops,
     black_rooks: BlackRooks,
-    black_queen: Queen,
+    black_queens: BlackQueens,
     move_file: int,
     move_rank: int,
 ) -> tuple[bool, TakeablePiece | None, TakeablePieceGroup | None]:
@@ -900,9 +988,11 @@ def check_taken(
             taken_piece = black_rook
             taken_piece_group = black_rooks
             is_taking = True
-    if black_queen.file == move_file and black_queen.rank == move_rank:
-        taken_piece = black_queen
-        is_taking = True
+    for black_queen in black_queens:
+        if black_queen.file == move_file and black_queen.rank == move_rank:
+            taken_piece = black_queen
+            taken_piece_group = black_queens
+            is_taking = True
     return is_taking, taken_piece, taken_piece_group
 
 
@@ -915,14 +1005,14 @@ def main():
     white_knights = WhiteKnights()
     white_bishops = WhiteBishops()
     white_rooks = WhiteRooks()
-    white_queen = Queen("assets/w_queen_png_128px.png", 4, 1)
-    white_king = King("assets/w_king_png_128px.png", 5, 1)
+    white_queens = WhiteQueens()
+    white_king = King(image_file="assets/w_king_png_128px.png", file=5, rank=1)
     black_pawns = BlackPawns()
     black_knights = BlackKnights()
     black_bishops = BlackBishops()
     black_rooks = BlackRooks()
-    black_queen = Queen("assets/b_queen_png_128px.png", 4, 8)
-    black_king = King("assets/b_king_png_128px.png", 5, 8)
+    black_queens = BlackQueens()
+    black_king = King(image_file="assets/b_king_png_128px.png", file=5, rank=8)
     game_running = True
     is_check = False
     is_checkmate = False
@@ -942,25 +1032,29 @@ def main():
                         black_knights,
                         black_bishops,
                         black_rooks,
-                        black_queen,
+                        black_queens,
                         move_file,
                         move_rank,
                     )
-                    if is_taking and selected_piece.allowed_take(move_file, move_rank):
-                        if taken_piece_group is not None:
-                            match (taken_piece_group, taken_piece):
-                                case (BlackPawns(), Pawn()):
-                                    taken_piece_group.remove(taken_piece)
-                                case (BlackKnights(), Knight()):
-                                    taken_piece_group.remove(taken_piece)
-                                case (BlackBishops(), Bishop()):
-                                    taken_piece_group.remove(taken_piece)
-                                case (BlackRooks(), Rook()):
-                                    taken_piece_group.remove(taken_piece)
-                                case _:
-                                    pass
-                        if isinstance(taken_piece, Queen):
-                            taken_piece.is_taken = True
+                    if (
+                        is_taking
+                        and selected_piece.allowed_take(move_file, move_rank)
+                        and taken_piece_group is not None
+                        and taken_piece is not None
+                    ):
+                        match (taken_piece_group, taken_piece):
+                            case (BlackPawns(), Pawn()):
+                                taken_piece_group.remove(taken_piece)
+                            case (BlackKnights(), Knight()):
+                                taken_piece_group.remove(taken_piece)
+                            case (BlackBishops(), Bishop()):
+                                taken_piece_group.remove(taken_piece)
+                            case (BlackRooks(), Rook()):
+                                taken_piece_group.remove(taken_piece)
+                            case (BlackQueens(), Queen()):
+                                taken_piece_group.remove(taken_piece)
+                            case _:
+                                pass
                         selected_piece.move(move_file, move_rank)
                     elif selected_piece.allowed_move(move_file, move_rank):
                         is_moving_blocked = False
@@ -969,7 +1063,7 @@ def main():
                             white_knights,
                             white_bishops,
                             white_rooks,
-                            white_queen,
+                            white_queens,
                             white_king,
                             event,
                         )
@@ -990,7 +1084,7 @@ def main():
                                     white_knights,
                                     white_bishops,
                                     white_rooks,
-                                    white_queen,
+                                    white_queens,
                                     white_king,
                                     move_file,
                                     move_rank,
@@ -1005,7 +1099,7 @@ def main():
                                     white_knights,
                                     white_bishops,
                                     white_rooks,
-                                    white_queen,
+                                    white_queens,
                                     white_king,
                                     move_file,
                                     move_rank,
@@ -1020,7 +1114,7 @@ def main():
                                     white_knights,
                                     white_bishops,
                                     white_rooks,
-                                    white_queen,
+                                    white_queens,
                                     white_king,
                                     move_file,
                                     move_rank,
@@ -1032,7 +1126,7 @@ def main():
                                     white_knights,
                                     white_bishops,
                                     white_rooks,
-                                    white_queen,
+                                    white_queens,
                                     white_king,
                                     move_file,
                                     move_rank,
@@ -1046,7 +1140,7 @@ def main():
                                     white_knights,
                                     white_bishops,
                                     white_rooks,
-                                    white_queen,
+                                    white_queens,
                                     white_king,
                                     move_file,
                                     move_rank,
@@ -1059,7 +1153,7 @@ def main():
                                     white_knights,
                                     white_bishops,
                                     white_rooks,
-                                    white_queen,
+                                    white_queens,
                                     white_king,
                                     move_file,
                                     move_rank,
@@ -1075,7 +1169,7 @@ def main():
                                 white_knights,
                                 white_bishops,
                                 white_rooks,
-                                white_queen,
+                                white_queens,
                                 white_king,
                                 move_file,
                             )
@@ -1099,7 +1193,7 @@ def main():
                         white_knights,
                         white_bishops,
                         white_rooks,
-                        white_queen,
+                        white_queens,
                         black_king,
                     )
                     if is_check:
@@ -1159,14 +1253,16 @@ def main():
                                         break
                                 if should_continue:
                                     continue
-                                if (
-                                    black_queen.file
-                                    == black_king.file + possible_move_file
-                                    and black_queen.rank
-                                    == black_king.rank + possible_move_rank
-                                ):
-                                    no_escape_squares -= 1
-                                    continue
+                                for black_queen in black_queens:
+                                    if (
+                                        black_queen.file
+                                        == black_king.file + possible_move_file
+                                        and black_queen.rank
+                                        == black_king.rank + possible_move_rank
+                                    ):
+                                        no_escape_squares -= 1
+                                        should_continue = True
+                                        break
                             if no_escape_squares == 0:
                                 is_checkmate = True
                         elif black_king.file == 1 and black_king.rank == 8:
@@ -1225,14 +1321,16 @@ def main():
                                         break
                                 if should_continue:
                                     continue
-                                if (
-                                    black_queen.file
-                                    == black_king.file + possible_move_file
-                                    and black_queen.rank
-                                    == black_king.rank - possible_move_rank
-                                ):
-                                    no_escape_squares -= 1
-                                    continue
+                                for black_queen in black_queens:
+                                    if (
+                                        black_queen.file
+                                        == black_king.file + possible_move_file
+                                        and black_queen.rank
+                                        == black_king.rank - possible_move_rank
+                                    ):
+                                        no_escape_squares -= 1
+                                        should_continue = True
+                                        break
                             if no_escape_squares == 0:
                                 is_checkmate = True
                         elif black_king.file == 8 and black_king.rank == 1:
@@ -1291,14 +1389,16 @@ def main():
                                         break
                                 if should_continue:
                                     continue
-                                if (
-                                    black_queen.file
-                                    == black_king.file - possible_move_file
-                                    and black_queen.rank
-                                    == black_king.rank + possible_move_rank
-                                ):
-                                    no_escape_squares -= 1
-                                    continue
+                                for black_queen in black_queens:
+                                    if (
+                                        black_queen.file
+                                        == black_king.file - possible_move_file
+                                        and black_queen.rank
+                                        == black_king.rank + possible_move_rank
+                                    ):
+                                        no_escape_squares -= 1
+                                        should_continue = True
+                                        break
                             if no_escape_squares == 0:
                                 is_checkmate = True
                         elif black_king.file == 8 and black_king.rank == 8:
@@ -1357,14 +1457,16 @@ def main():
                                         break
                                 if should_continue:
                                     continue
-                                if (
-                                    black_queen.file
-                                    == black_king.file - possible_move_file
-                                    and black_queen.rank
-                                    == black_king.rank - possible_move_rank
-                                ):
-                                    no_escape_squares -= 1
-                                    continue
+                                for black_queen in black_queens:
+                                    if (
+                                        black_queen.file
+                                        == black_king.file - possible_move_file
+                                        and black_queen.rank
+                                        == black_king.rank - possible_move_rank
+                                    ):
+                                        no_escape_squares -= 1
+                                        should_continue = True
+                                        break
                             if no_escape_squares == 0:
                                 is_checkmate = True
                         elif black_king.file == 1:
@@ -1497,24 +1599,34 @@ def main():
                                             break
                                 if should_continue:
                                     continue
-                                if not first_occupied and (
-                                    black_queen.file
-                                    == black_king.file + possible_move_file
-                                    and black_queen.rank
-                                    == black_king.rank + possible_move_rank
-                                ):
-                                    no_escape_squares -= 1
-                                if (
-                                    not second_occupied
-                                    and possible_move_rank > 0
-                                    and (
+                                for black_queen in black_queens:
+                                    if not first_occupied and (
                                         black_queen.file
-                                        == black_king.file - possible_move_file
+                                        == black_king.file + possible_move_file
                                         and black_queen.rank
-                                        == black_king.rank - possible_move_rank
-                                    )
-                                ):
-                                    no_escape_squares -= 1
+                                        == black_king.rank + possible_move_rank
+                                    ):
+                                        no_escape_squares -= 1
+                                        if possible_move_rank > 0:
+                                            first_occupied = True
+                                        else:
+                                            should_continue = True
+                                            break
+                                    if (
+                                        not second_occupied
+                                        and possible_move_rank > 0
+                                        and (
+                                            black_queen.file
+                                            == black_king.file - possible_move_file
+                                            and black_queen.rank
+                                            == black_king.rank - possible_move_rank
+                                        )
+                                    ):
+                                        no_escape_squares -= 1
+                                        second_occupied = True
+                                        if first_occupied:
+                                            should_continue = True
+                                            break
                             if no_escape_squares == 0:
                                 is_checkmate = True
                         elif black_king.file == 8:
@@ -1647,24 +1759,34 @@ def main():
                                             break
                                 if should_continue:
                                     continue
-                                if not first_occupied and (
-                                    black_queen.file
-                                    == black_king.file - possible_move_file
-                                    and black_queen.rank
-                                    == black_king.rank + possible_move_rank
-                                ):
-                                    no_escape_squares -= 1
-                                if (
-                                    not second_occupied
-                                    and possible_move_rank > 0
-                                    and (
+                                for black_queen in black_queens:
+                                    if not first_occupied and (
                                         black_queen.file
                                         == black_king.file - possible_move_file
                                         and black_queen.rank
-                                        == black_king.rank - possible_move_rank
-                                    )
-                                ):
-                                    no_escape_squares -= 1
+                                        == black_king.rank + possible_move_rank
+                                    ):
+                                        no_escape_squares -= 1
+                                        if possible_move_rank > 0:
+                                            first_occupied = True
+                                        else:
+                                            should_continue = True
+                                            break
+                                    if (
+                                        not second_occupied
+                                        and possible_move_rank > 0
+                                        and (
+                                            black_queen.file
+                                            == black_king.file - possible_move_file
+                                            and black_queen.rank
+                                            == black_king.rank - possible_move_rank
+                                        )
+                                    ):
+                                        no_escape_squares -= 1
+                                        second_occupied = True
+                                        if first_occupied:
+                                            should_continue = True
+                                            break
                             if no_escape_squares == 0:
                                 is_checkmate = True
                         elif black_king.rank == 1:
@@ -1797,24 +1919,34 @@ def main():
                                             break
                                 if should_continue:
                                     continue
-                                if not first_occupied and (
-                                    black_queen.file
-                                    == black_king.file + possible_move_file
-                                    and black_queen.rank
-                                    == black_king.rank + possible_move_rank
-                                ):
-                                    no_escape_squares -= 1
-                                if (
-                                    not second_occupied
-                                    and possible_move_file > 0
-                                    and (
+                                for black_queen in black_queens:
+                                    if not first_occupied and (
                                         black_queen.file
-                                        == black_king.file - possible_move_file
+                                        == black_king.file + possible_move_file
                                         and black_queen.rank
                                         == black_king.rank + possible_move_rank
-                                    )
-                                ):
-                                    no_escape_squares -= 1
+                                    ):
+                                        no_escape_squares -= 1
+                                        if possible_move_file > 0:
+                                            first_occupied = True
+                                        else:
+                                            should_continue = True
+                                            break
+                                    if (
+                                        not second_occupied
+                                        and possible_move_file > 0
+                                        and (
+                                            black_queen.file
+                                            == black_king.file - possible_move_file
+                                            and black_queen.rank
+                                            == black_king.rank + possible_move_rank
+                                        )
+                                    ):
+                                        no_escape_squares -= 1
+                                        second_occupied = True
+                                        if first_occupied:
+                                            should_continue = True
+                                            break
                             if no_escape_squares == 0:
                                 is_checkmate = True
                         elif black_king.rank == 8:
@@ -1947,24 +2079,34 @@ def main():
                                             break
                                 if should_continue:
                                     continue
-                                if not first_occupied and (
-                                    black_queen.file
-                                    == black_king.file + possible_move_file
-                                    and black_queen.rank
-                                    == black_king.rank - possible_move_rank
-                                ):
-                                    no_escape_squares -= 1
-                                if (
-                                    not second_occupied
-                                    and possible_move_file > 0
-                                    and (
+                                for black_queen in black_queens:
+                                    if not first_occupied and (
                                         black_queen.file
-                                        == black_king.file - possible_move_file
+                                        == black_king.file + possible_move_file
                                         and black_queen.rank
                                         == black_king.rank - possible_move_rank
-                                    )
-                                ):
-                                    no_escape_squares -= 1
+                                    ):
+                                        no_escape_squares -= 1
+                                        if possible_move_file > 0:
+                                            first_occupied = True
+                                        else:
+                                            should_continue = True
+                                            break
+                                    if (
+                                        not second_occupied
+                                        and possible_move_file > 0
+                                        and (
+                                            black_queen.file
+                                            == black_king.file - possible_move_file
+                                            and black_queen.rank
+                                            == black_king.rank - possible_move_rank
+                                        )
+                                    ):
+                                        no_escape_squares -= 1
+                                        second_occupied = True
+                                        if first_occupied:
+                                            should_continue = True
+                                            break
                             if no_escape_squares == 0:
                                 is_checkmate = True
 
@@ -1976,7 +2118,7 @@ def main():
                         white_knights,
                         white_bishops,
                         white_rooks,
-                        white_queen,
+                        white_queens,
                         white_king,
                         event,
                     )
@@ -1998,8 +2140,8 @@ def main():
         white_bishops.draw(screen)
         white_rooks.update()
         white_rooks.draw(screen)
-        if not white_queen.is_taken:
-            screen.blit(white_queen.image, white_queen.rect)
+        white_queens.update()
+        white_queens.draw(screen)
         screen.blit(white_king.image, white_king.rect)
         black_pawns.update()
         black_pawns.draw(screen)
@@ -2009,8 +2151,8 @@ def main():
         black_bishops.draw(screen)
         black_rooks.update()
         black_rooks.draw(screen)
-        if not black_queen.is_taken:
-            screen.blit(black_queen.image, black_queen.rect)
+        black_queens.update()
+        black_queens.draw(screen)
         screen.blit(black_king.image, black_king.rect)
         pg.display.flip()
     print("Goodbye!")
