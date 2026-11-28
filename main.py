@@ -1003,892 +1003,19 @@ def check_taken(
     return is_taking, taken_piece, taken_piece_group
 
 
-def check_smothered_mate_top(
-    black_pawns: BlackPawns,
-    black_knights: BlackKnights,
-    black_bishops: BlackBishops,
-    black_rooks: BlackRooks,
-    black_queens: BlackQueens,
-    black_king: King,
-) -> bool:
-    no_escape_squares = 5
-    is_checkmate = False
-    for possible_move_file, possible_move_rank in [
-        (0, 1),
-        (1, 0),
-        (1, 1),
-    ]:
-        should_continue = False
-        first_occupied = False
-        second_occupied = False
-        for black_pawn in black_pawns:
-            if not first_occupied and (
-                black_pawn.file == black_king.file + possible_move_file
-                and black_pawn.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_file > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_file > 0
-                and (
-                    black_pawn.file == black_king.file - possible_move_file
-                    and black_pawn.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_knight in black_knights:
-            if not first_occupied and (
-                black_knight.file == black_king.file + possible_move_file
-                and black_knight.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_file > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_file > 0
-                and (
-                    black_knight.file == black_king.file - possible_move_file
-                    and black_knight.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_bishop in black_bishops:
-            if not first_occupied and (
-                black_bishop.file == black_king.file + possible_move_file
-                and black_bishop.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_file > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_file > 0
-                and (
-                    black_bishop.file == black_king.file - possible_move_file
-                    and black_bishop.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_rook in black_rooks:
-            if not first_occupied and (
-                black_rook.file == black_king.file + possible_move_file
-                and black_rook.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_file > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_file > 0
-                and (
-                    black_rook.file == black_king.file - possible_move_file
-                    and black_rook.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_queen in black_queens:
-            if not first_occupied and (
-                black_queen.file == black_king.file + possible_move_file
-                and black_queen.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_file > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_file > 0
-                and (
-                    black_queen.file == black_king.file - possible_move_file
-                    and black_queen.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-    if no_escape_squares == 0:
-        is_checkmate = True
-    return is_checkmate
-
-
-def check_smothered_mate_bottom(
-    black_pawns: BlackPawns,
-    black_knights: BlackKnights,
-    black_bishops: BlackBishops,
-    black_rooks: BlackRooks,
-    black_queens: BlackQueens,
-    black_king: King,
-) -> bool:
-    no_escape_squares = 5
-    is_checkmate = False
-    for possible_move_file, possible_move_rank in [
-        (0, 1),
-        (1, 0),
-        (1, 1),
-    ]:
-        should_continue = False
-        first_occupied = False
-        second_occupied = False
-        for black_pawn in black_pawns:
-            if not first_occupied and (
-                black_pawn.file == black_king.file + possible_move_file
-                and black_pawn.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_file > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_file > 0
-                and (
-                    black_pawn.file == black_king.file - possible_move_file
-                    and black_pawn.rank == black_king.rank + possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_knight in black_knights:
-            if not first_occupied and (
-                black_knight.file == black_king.file + possible_move_file
-                and black_knight.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_file > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_file > 0
-                and (
-                    black_knight.file == black_king.file - possible_move_file
-                    and black_knight.rank == black_king.rank + possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_bishop in black_bishops:
-            if not first_occupied and (
-                black_bishop.file == black_king.file + possible_move_file
-                and black_bishop.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_file > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_file > 0
-                and (
-                    black_bishop.file == black_king.file - possible_move_file
-                    and black_bishop.rank == black_king.rank + possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_rook in black_rooks:
-            if not first_occupied and (
-                black_rook.file == black_king.file + possible_move_file
-                and black_rook.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_file > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_file > 0
-                and (
-                    black_rook.file == black_king.file - possible_move_file
-                    and black_rook.rank == black_king.rank + possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_queen in black_queens:
-            if not first_occupied and (
-                black_queen.file == black_king.file + possible_move_file
-                and black_queen.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_file > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_file > 0
-                and (
-                    black_queen.file == black_king.file - possible_move_file
-                    and black_queen.rank == black_king.rank + possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-    if no_escape_squares == 0:
-        is_checkmate = True
-    return is_checkmate
-
-
-def check_smothered_mate_right(
-    black_pawns: BlackPawns,
-    black_knights: BlackKnights,
-    black_bishops: BlackBishops,
-    black_rooks: BlackRooks,
-    black_queens: BlackQueens,
-    black_king: King,
-) -> bool:
-    no_escape_squares = 5
-    is_checkmate = False
-    for possible_move_file, possible_move_rank in [
-        (0, 1),
-        (1, 0),
-        (1, 1),
-    ]:
-        should_continue = False
-        first_occupied = False
-        second_occupied = False
-        for black_pawn in black_pawns:
-            if not first_occupied and (
-                black_pawn.file == black_king.file - possible_move_file
-                and black_pawn.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_rank > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_rank > 0
-                and (
-                    black_pawn.file == black_king.file - possible_move_file
-                    and black_pawn.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_knight in black_knights:
-            if not first_occupied and (
-                black_knight.file == black_king.file - possible_move_file
-                and black_knight.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_rank > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_rank > 0
-                and (
-                    black_knight.file == black_king.file - possible_move_file
-                    and black_knight.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_bishop in black_bishops:
-            if not first_occupied and (
-                black_bishop.file == black_king.file - possible_move_file
-                and black_bishop.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_rank > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_rank > 0
-                and (
-                    black_bishop.file == black_king.file - possible_move_file
-                    and black_bishop.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_rook in black_rooks:
-            if not first_occupied and (
-                black_rook.file == black_king.file - possible_move_file
-                and black_rook.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_rank > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_rank > 0
-                and (
-                    black_rook.file == black_king.file - possible_move_file
-                    and black_rook.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_queen in black_queens:
-            if not first_occupied and (
-                black_queen.file == black_king.file - possible_move_file
-                and black_queen.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_rank > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_rank > 0
-                and (
-                    black_queen.file == black_king.file - possible_move_file
-                    and black_queen.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-    if no_escape_squares == 0:
-        is_checkmate = True
-    return is_checkmate
-
-
-def check_smothered_mate_left(
-    black_pawns: BlackPawns,
-    black_knights: BlackKnights,
-    black_bishops: BlackBishops,
-    black_rooks: BlackRooks,
-    black_queens: BlackQueens,
-    black_king: King,
-) -> bool:
-    no_escape_squares = 5
-    is_checkmate = False
-    for possible_move_file, possible_move_rank in [
-        (0, 1),
-        (1, 0),
-        (1, 1),
-    ]:
-        should_continue = False
-        first_occupied = False
-        second_occupied = False
-        for black_pawn in black_pawns:
-            if not first_occupied and (
-                black_pawn.file == black_king.file + possible_move_file
-                and black_pawn.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_rank > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_rank > 0
-                and (
-                    black_pawn.file == black_king.file - possible_move_file
-                    and black_pawn.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_knight in black_knights:
-            if not first_occupied and (
-                black_knight.file == black_king.file + possible_move_file
-                and black_knight.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_rank > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_rank > 0
-                and (
-                    black_knight.file == black_king.file - possible_move_file
-                    and black_knight.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_bishop in black_bishops:
-            if not first_occupied and (
-                black_bishop.file == black_king.file + possible_move_file
-                and black_bishop.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_rank > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_rank > 0
-                and (
-                    black_bishop.file == black_king.file - possible_move_file
-                    and black_bishop.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_rook in black_rooks:
-            if not first_occupied and (
-                black_rook.file == black_king.file + possible_move_file
-                and black_rook.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_rank > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_rank > 0
-                and (
-                    black_rook.file == black_king.file - possible_move_file
-                    and black_rook.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-        if should_continue:
-            continue
-        for black_queen in black_queens:
-            if not first_occupied and (
-                black_queen.file == black_king.file + possible_move_file
-                and black_queen.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                if possible_move_rank > 0:
-                    first_occupied = True
-                else:
-                    should_continue = True
-                    break
-            if (
-                not second_occupied
-                and possible_move_rank > 0
-                and (
-                    black_queen.file == black_king.file - possible_move_file
-                    and black_queen.rank == black_king.rank - possible_move_rank
-                )
-            ):
-                no_escape_squares -= 1
-                second_occupied = True
-                if first_occupied:
-                    should_continue = True
-                    break
-    if no_escape_squares == 0:
-        is_checkmate = True
-    return is_checkmate
-
-
-def check_smothered_mate_top_right(
-    black_pawns: BlackPawns,
-    black_knights: BlackKnights,
-    black_bishops: BlackBishops,
-    black_rooks: BlackRooks,
-    black_queens: BlackQueens,
-    black_king: King,
-) -> bool:
-    no_escape_squares = 3
-    is_checkmate = False
-    for possible_move_file, possible_move_rank in [
-        (0, 1),
-        (1, 0),
-        (1, 1),
-    ]:
-        should_continue = False
-        for black_pawn in black_pawns:
-            if (
-                black_pawn.file == black_king.file - possible_move_file
-                and black_pawn.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_knight in black_knights:
-            if (
-                black_knight.file == black_king.file - possible_move_file
-                and black_knight.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_bishop in black_bishops:
-            if (
-                black_bishop.file == black_king.file - possible_move_file
-                and black_bishop.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_rook in black_rooks:
-            if (
-                black_rook.file == black_king.file - possible_move_file
-                and black_rook.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_queen in black_queens:
-            if (
-                black_queen.file == black_king.file - possible_move_file
-                and black_queen.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-    if no_escape_squares == 0:
-        is_checkmate = True
-    return is_checkmate
-
-
-def check_smothered_mate_bottom_right(
-    black_pawns: BlackPawns,
-    black_knights: BlackKnights,
-    black_bishops: BlackBishops,
-    black_rooks: BlackRooks,
-    black_queens: BlackQueens,
-    black_king: King,
-) -> bool:
-    no_escape_squares = 3
-    is_checkmate = False
-    for possible_move_file, possible_move_rank in [
-        (0, 1),
-        (1, 0),
-        (1, 1),
-    ]:
-        should_continue = False
-        for black_pawn in black_pawns:
-            if (
-                black_pawn.file == black_king.file - possible_move_file
-                and black_pawn.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_knight in black_knights:
-            if (
-                black_knight.file == black_king.file - possible_move_file
-                and black_knight.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_bishop in black_bishops:
-            if (
-                black_bishop.file == black_king.file - possible_move_file
-                and black_bishop.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_rook in black_rooks:
-            if (
-                black_rook.file == black_king.file - possible_move_file
-                and black_rook.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_queen in black_queens:
-            if (
-                black_queen.file == black_king.file - possible_move_file
-                and black_queen.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-    if no_escape_squares == 0:
-        is_checkmate = True
-    return is_checkmate
-
-
-def check_smothered_mate_top_left(
-    black_pawns: BlackPawns,
-    black_knights: BlackKnights,
-    black_bishops: BlackBishops,
-    black_rooks: BlackRooks,
-    black_queens: BlackQueens,
-    black_king: King,
-) -> bool:
-    no_escape_squares = 3
-    is_checkmate = False
-    for possible_move_file, possible_move_rank in [
-        (0, 1),
-        (1, 0),
-        (1, 1),
-    ]:
-        should_continue = False
-        for black_pawn in black_pawns:
-            if (
-                black_pawn.file == black_king.file + possible_move_file
-                and black_pawn.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_knight in black_knights:
-            if (
-                black_knight.file == black_king.file + possible_move_file
-                and black_knight.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_bishop in black_bishops:
-            if (
-                black_bishop.file == black_king.file + possible_move_file
-                and black_bishop.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_rook in black_rooks:
-            if (
-                black_rook.file == black_king.file + possible_move_file
-                and black_rook.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_queen in black_queens:
-            if (
-                black_queen.file == black_king.file + possible_move_file
-                and black_queen.rank == black_king.rank - possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-    if no_escape_squares == 0:
-        is_checkmate = True
-    return is_checkmate
-
-
-def check_smothered_mate_bottom_left(
-    black_pawns: BlackPawns,
-    black_knights: BlackKnights,
-    black_bishops: BlackBishops,
-    black_rooks: BlackRooks,
-    black_queens: BlackQueens,
-    black_king: King,
-) -> bool:
-    no_escape_squares: int = 3
-    is_checkmate = False
-    for possible_move_file, possible_move_rank in [
-        (0, 1),
-        (1, 0),
-        (1, 1),
-    ]:
-        should_continue = False
-        for black_pawn in black_pawns:
-            if (
-                black_pawn.file == black_king.file + possible_move_file
-                and black_pawn.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_knight in black_knights:
-            if (
-                black_knight.file == black_king.file + possible_move_file
-                and black_knight.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_bishop in black_bishops:
-            if (
-                black_bishop.file == black_king.file + possible_move_file
-                and black_bishop.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_rook in black_rooks:
-            if (
-                black_rook.file == black_king.file + possible_move_file
-                and black_rook.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-        if should_continue:
-            continue
-        for black_queen in black_queens:
-            if (
-                black_queen.file == black_king.file + possible_move_file
-                and black_queen.rank == black_king.rank + possible_move_rank
-            ):
-                no_escape_squares -= 1
-                should_continue = True
-                break
-    if no_escape_squares == 0:
-        is_checkmate = True
-    return is_checkmate
-
-
 def check_take_checking_piece(
     black_pawns: BlackPawns,
     black_knights: BlackKnights,
     black_bishops: BlackBishops,
     black_rooks: BlackRooks,
     black_queens: BlackQueens,
+    black_king: King,
+    white_pawns: WhitePawns,
+    white_knights: WhiteKnights,
+    white_bishops: WhiteBishops,
+    white_rooks: WhiteRooks,
+    white_queens: WhiteQueens,
+    white_king: King,
     checking_piece: TakeablePiece,
 ):
     is_checkmate = True
@@ -1907,6 +1034,25 @@ def check_take_checking_piece(
     for black_queen in black_queens:
         if black_queen.allowed_take(checking_piece.file, checking_piece.file):
             is_checkmate = False
+    if black_king.allowed_take(checking_piece.file, checking_piece.file):
+        is_checkmate = False
+        for white_pawn in white_pawns:
+            if white_pawn.allowed_take(checking_piece.file, checking_piece.file):
+                is_checkmate = True
+        for white_knight in white_knights:
+            if white_knight.allowed_take(checking_piece.file, checking_piece.file):
+                is_checkmate = True
+        for white_bishop in white_bishops:
+            if white_bishop.allowed_take(checking_piece.file, checking_piece.file):
+                is_checkmate = True
+        for white_rook in white_rooks:
+            if white_rook.allowed_take(checking_piece.file, checking_piece.file):
+                is_checkmate = True
+        for white_queen in white_queens:
+            if white_queen.allowed_take(checking_piece.file, checking_piece.file):
+                is_checkmate = True
+        if white_king.allowed_take(checking_piece.file, checking_piece.file):
+            is_checkmate = True
     return is_checkmate
 
 
@@ -2016,6 +1162,254 @@ def check_vertical_piece_blocking(
             if black_queen.allowed_move(black_king.file, possible_rank):
                 is_checkmate = False
     return is_checkmate
+
+
+def capturable_king_moves(
+    white_pawns: WhitePawns,
+    white_knights: WhiteKnights,
+    white_bishops: WhiteBishops,
+    white_rooks: WhiteRooks,
+    white_queens: WhiteQueens,
+    white_king: King,
+    king_moves: list[tuple[int, int]],
+    king_moves_shadow: list[tuple[int, int]],
+):
+    for king_move_rank, king_move_file in king_moves:
+        for white_pawn in white_pawns:
+            if white_pawn.allowed_take(king_move_file, king_move_rank):
+                king_moves_shadow.remove((king_move_file, king_move_rank))
+        for white_knight in white_knights:
+            if white_knight.allowed_take(king_move_file, king_move_rank):
+                king_moves_shadow.remove((king_move_file, king_move_rank))
+        for white_bishop in white_bishops:
+            if white_bishop.allowed_take(king_move_file, king_move_rank):
+                king_moves_shadow.remove((king_move_file, king_move_rank))
+        for white_rook in white_rooks:
+            if white_rook.allowed_take(king_move_file, king_move_rank):
+                king_moves_shadow.remove((king_move_file, king_move_rank))
+        for white_queen in white_queens:
+            if white_queen.allowed_take(king_move_file, king_move_rank):
+                king_moves_shadow.remove((king_move_file, king_move_rank))
+        if white_king.allowed_take(king_move_file, king_move_rank):
+            king_moves_shadow.remove((king_move_file, king_move_rank))
+
+
+def allowed_king_moves(
+    black_pawns: BlackPawns,
+    black_knights: BlackKnights,
+    black_bishops: BlackBishops,
+    black_rooks: BlackRooks,
+    black_queens: BlackQueens,
+    black_king: King,
+):
+    king_moves: list[tuple[int, int]] = []
+    for pos in range(8):
+        for black_pawn in black_pawns:
+            if (
+                black_pawn.file + pos,
+                black_pawn.rank + pos,
+            ) in king_moves:
+                continue
+            if (
+                black_pawn.file + pos == black_king.file + pos
+                and black_pawn.rank + pos == black_king.rank + pos
+            ):
+                king_moves.append((black_king.file + pos, black_king.rank + pos))
+            if (
+                black_pawn.file + pos,
+                black_pawn.rank - pos,
+            ) in king_moves:
+                continue
+            if (
+                black_pawn.file + pos == black_king.file + pos
+                and black_pawn.rank - pos == black_king.rank - pos
+            ):
+                king_moves.append((black_king.file + pos, black_king.rank - pos))
+            if (
+                black_pawn.file - pos,
+                black_pawn.rank + pos,
+            ) in king_moves:
+                continue
+            if (
+                black_pawn.file - pos == black_king.file - pos
+                and black_pawn.rank + pos == black_king.rank + pos
+            ):
+                king_moves.append((black_king.file - pos, black_king.rank + pos))
+            if (
+                black_pawn.file - pos,
+                black_pawn.rank - pos,
+            ) in king_moves:
+                continue
+            if (
+                black_pawn.file - pos == black_king.file - pos
+                and black_pawn.rank - pos == black_king.rank - pos
+            ):
+                king_moves.append((black_king.file - pos, black_king.rank - pos))
+        for black_knight in black_knights:
+            if (
+                black_knight.file + pos,
+                black_knight.rank + pos,
+            ) in king_moves:
+                continue
+            if (
+                black_knight.file + pos == black_king.file + pos
+                and black_knight.rank + pos == black_king.rank + pos
+            ):
+                king_moves.append((black_king.file + pos, black_king.rank + pos))
+            if (
+                black_knight.file + pos,
+                black_knight.rank - pos,
+            ) in king_moves:
+                continue
+            if (
+                black_knight.file + pos == black_king.file + pos
+                and black_knight.rank - pos == black_king.rank - pos
+            ):
+                king_moves.append((black_king.file + pos, black_king.rank - pos))
+            if (
+                black_knight.file - pos,
+                black_knight.rank + pos,
+            ) in king_moves:
+                continue
+            if (
+                black_knight.file - pos == black_king.file - pos
+                and black_knight.rank + pos == black_king.rank + pos
+            ):
+                king_moves.append((black_king.file - pos, black_king.rank + pos))
+            if (
+                black_knight.file - pos,
+                black_knight.rank + pos,
+            ) in king_moves:
+                continue
+            if (
+                black_knight.file - pos == black_king.file - pos
+                and black_knight.rank - pos == black_king.rank - pos
+            ):
+                king_moves.append((black_king.file - pos, black_king.rank - pos))
+        for black_bishop in black_bishops:
+            if (
+                black_bishop.file + pos,
+                black_bishop.rank + pos,
+            ) in king_moves:
+                continue
+            if (
+                black_bishop.file + pos == black_king.file + pos
+                and black_bishop.rank + pos == black_king.rank + pos
+            ):
+                king_moves.append((black_king.file + pos, black_king.rank + pos))
+            if (
+                black_bishop.file + pos,
+                black_bishop.rank - pos,
+            ) in king_moves:
+                continue
+            if (
+                black_bishop.file + pos == black_king.file + pos
+                and black_bishop.rank - pos == black_king.rank - pos
+            ):
+                king_moves.append((black_king.file + pos, black_king.rank - pos))
+            if (
+                black_bishop.file - pos,
+                black_bishop.rank + pos,
+            ) in king_moves:
+                continue
+            if (
+                black_bishop.file - pos == black_king.file - pos
+                and black_bishop.rank + pos == black_king.rank + pos
+            ):
+                king_moves.append((black_king.file - pos, black_king.rank + pos))
+            if (
+                black_bishop.file - pos,
+                black_bishop.rank + pos,
+            ) in king_moves:
+                continue
+            if (
+                black_bishop.file - pos == black_king.file - pos
+                and black_bishop.rank - pos == black_king.rank - pos
+            ):
+                king_moves.append((black_king.file - pos, black_king.rank - pos))
+        for black_rook in black_rooks:
+            if (
+                black_rook.file + pos,
+                black_rook.rank + pos,
+            ) in king_moves:
+                continue
+            if (
+                black_rook.file + pos == black_king.file + pos
+                and black_rook.rank + pos == black_king.rank + pos
+            ):
+                king_moves.append((black_king.file + pos, black_king.rank + pos))
+            if (
+                black_rook.file + pos,
+                black_rook.rank - pos,
+            ) in king_moves:
+                continue
+            if (
+                black_rook.file + pos == black_king.file + pos
+                and black_rook.rank - pos == black_king.rank - pos
+            ):
+                king_moves.append((black_king.file + pos, black_king.rank - pos))
+            if (
+                black_rook.file - pos,
+                black_rook.rank + pos,
+            ) in king_moves:
+                continue
+            if (
+                black_rook.file - pos == black_king.file - pos
+                and black_rook.rank + pos == black_king.rank + pos
+            ):
+                king_moves.append((black_king.file - pos, black_king.rank + pos))
+            if (
+                black_rook.file - pos,
+                black_rook.rank + pos,
+            ) in king_moves:
+                continue
+            if (
+                black_rook.file - pos == black_king.file - pos
+                and black_rook.rank - pos == black_king.rank - pos
+            ):
+                king_moves.append((black_king.file - pos, black_king.rank - pos))
+        for black_queen in black_queens:
+            if (
+                black_queen.file + pos,
+                black_queen.rank + pos,
+            ) in king_moves:
+                continue
+            if (
+                black_queen.file + pos == black_king.file + pos
+                and black_queen.rank + pos == black_king.rank + pos
+            ):
+                king_moves.append((black_king.file + pos, black_king.rank + pos))
+            if (
+                black_queen.file + pos,
+                black_queen.rank - pos,
+            ) in king_moves:
+                continue
+            if (
+                black_queen.file + pos == black_king.file + pos
+                and black_queen.rank - pos == black_king.rank - pos
+            ):
+                king_moves.append((black_king.file + pos, black_king.rank - pos))
+            if (
+                black_queen.file - pos,
+                black_queen.rank + pos,
+            ) in king_moves:
+                continue
+            if (
+                black_queen.file - pos == black_king.file - pos
+                and black_queen.rank + pos == black_king.rank + pos
+            ):
+                king_moves.append((black_king.file - pos, black_king.rank + pos))
+            if (
+                black_queen.file - pos,
+                black_queen.rank - pos,
+            ) in king_moves:
+                continue
+            if (
+                black_queen.file - pos == black_king.file - pos
+                and black_queen.rank - pos == black_king.rank - pos
+            ):
+                king_moves.append((black_king.file - pos, black_king.rank - pos))
+    return king_moves
 
 
 def main():
@@ -2220,79 +1614,8 @@ def main():
                     )
 
                     if is_check and checking_piece is not None:
+                        is_checkmate = True
                         print("opponent is in check")
-                        if black_king.file == 1 and black_king.rank == 1:
-                            is_checkmate = check_smothered_mate_bottom_left(
-                                black_pawns,
-                                black_knights,
-                                black_bishops,
-                                black_rooks,
-                                black_queens,
-                                black_king,
-                            )
-                        elif black_king.file == 1 and black_king.rank == 8:
-                            is_checkmate = check_smothered_mate_top_left(
-                                black_pawns,
-                                black_knights,
-                                black_bishops,
-                                black_rooks,
-                                black_queens,
-                                black_king,
-                            )
-                        elif black_king.file == 8 and black_king.rank == 1:
-                            is_checkmate = check_smothered_mate_bottom_right(
-                                black_pawns,
-                                black_knights,
-                                black_bishops,
-                                black_rooks,
-                                black_queens,
-                                black_king,
-                            )
-                        elif black_king.file == 8 and black_king.rank == 8:
-                            is_checkmate = check_smothered_mate_top_right(
-                                black_pawns,
-                                black_knights,
-                                black_bishops,
-                                black_rooks,
-                                black_queens,
-                                black_king,
-                            )
-                        elif black_king.file == 1:
-                            is_checkmate = check_smothered_mate_left(
-                                black_pawns,
-                                black_knights,
-                                black_bishops,
-                                black_rooks,
-                                black_queens,
-                                black_king,
-                            )
-                        elif black_king.file == 8:
-                            is_checkmate = check_smothered_mate_right(
-                                black_pawns,
-                                black_knights,
-                                black_bishops,
-                                black_rooks,
-                                black_queens,
-                                black_king,
-                            )
-                        elif black_king.rank == 1:
-                            is_checkmate = check_smothered_mate_bottom(
-                                black_pawns,
-                                black_knights,
-                                black_bishops,
-                                black_rooks,
-                                black_queens,
-                                black_king,
-                            )
-                        elif black_king.rank == 8:
-                            is_checkmate = check_smothered_mate_top(
-                                black_pawns,
-                                black_knights,
-                                black_bishops,
-                                black_rooks,
-                                black_queens,
-                                black_king,
-                            )
 
                         is_checkmate = check_take_checking_piece(
                             black_pawns,
@@ -2300,6 +1623,13 @@ def main():
                             black_bishops,
                             black_rooks,
                             black_queens,
+                            black_king,
+                            white_pawns,
+                            white_knights,
+                            white_bishops,
+                            white_rooks,
+                            white_queens,
+                            white_king,
                             checking_piece,
                         )
 
@@ -2333,6 +1663,30 @@ def main():
                                 black_king,
                                 checking_piece,
                             )
+
+                        king_moves = allowed_king_moves(
+                            black_pawns,
+                            black_knights,
+                            black_bishops,
+                            black_rooks,
+                            black_queens,
+                            black_king,
+                        )
+                        if len(king_moves) != 0:
+                            is_checkmate = False
+                        king_moves_shadow = king_moves
+                        capturable_king_moves(
+                            white_pawns,
+                            white_knights,
+                            white_bishops,
+                            white_rooks,
+                            white_queens,
+                            white_king,
+                            king_moves,
+                            king_moves_shadow,
+                        )
+                        if len(king_moves_shadow) == 0:
+                            is_checkmate = True
 
                         if is_checkmate:
                             print("you won")
