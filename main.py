@@ -1174,7 +1174,7 @@ def capturable_king_moves(
     king_moves: list[tuple[int, int]],
     king_moves_shadow: list[tuple[int, int]],
 ):
-    for king_move_rank, king_move_file in king_moves:
+    for king_move_file, king_move_rank in king_moves:
         for white_pawn in white_pawns:
             if white_pawn.allowed_take(king_move_file, king_move_rank):
                 king_moves_shadow.remove((king_move_file, king_move_rank))
@@ -1192,6 +1192,7 @@ def capturable_king_moves(
                 king_moves_shadow.remove((king_move_file, king_move_rank))
         if white_king.allowed_take(king_move_file, king_move_rank):
             king_moves_shadow.remove((king_move_file, king_move_rank))
+    return king_moves_shadow
 
 
 def allowed_king_moves(
@@ -1203,212 +1204,76 @@ def allowed_king_moves(
     black_king: King,
 ):
     king_moves: list[tuple[int, int]] = []
-    for pos in range(8):
+    for move_file, move_rank in [(1, 1), (1, -1), (-1, 1), (-1, -1), (0, 1), (0, -1)]:
+        has_piece = False
+        cur_move_file = max(1, min(black_king.file + move_file, 8))
+        cur_move_rank = max(1, min(black_king.rank + move_rank, 8))
         for black_pawn in black_pawns:
             if (
-                black_pawn.file + pos,
-                black_pawn.rank + pos,
-            ) in king_moves:
-                continue
-            if (
-                black_pawn.file + pos == black_king.file + pos
-                and black_pawn.rank + pos == black_king.rank + pos
+                not (
+                    cur_move_file,
+                    cur_move_rank,
+                )
+                in king_moves
+            ) and (
+                black_pawn.file == cur_move_file and black_pawn.rank == cur_move_rank
             ):
-                king_moves.append((black_king.file + pos, black_king.rank + pos))
-            if (
-                black_pawn.file + pos,
-                black_pawn.rank - pos,
-            ) in king_moves:
-                continue
-            if (
-                black_pawn.file + pos == black_king.file + pos
-                and black_pawn.rank - pos == black_king.rank - pos
-            ):
-                king_moves.append((black_king.file + pos, black_king.rank - pos))
-            if (
-                black_pawn.file - pos,
-                black_pawn.rank + pos,
-            ) in king_moves:
-                continue
-            if (
-                black_pawn.file - pos == black_king.file - pos
-                and black_pawn.rank + pos == black_king.rank + pos
-            ):
-                king_moves.append((black_king.file - pos, black_king.rank + pos))
-            if (
-                black_pawn.file - pos,
-                black_pawn.rank - pos,
-            ) in king_moves:
-                continue
-            if (
-                black_pawn.file - pos == black_king.file - pos
-                and black_pawn.rank - pos == black_king.rank - pos
-            ):
-                king_moves.append((black_king.file - pos, black_king.rank - pos))
+                has_piece = True
+                break
         for black_knight in black_knights:
             if (
-                black_knight.file + pos,
-                black_knight.rank + pos,
-            ) in king_moves:
-                continue
-            if (
-                black_knight.file + pos == black_king.file + pos
-                and black_knight.rank + pos == black_king.rank + pos
+                not (
+                    cur_move_file,
+                    cur_move_rank,
+                )
+                in king_moves
+            ) and (
+                black_knight.file == cur_move_file
+                and black_knight.rank == cur_move_rank
             ):
-                king_moves.append((black_king.file + pos, black_king.rank + pos))
-            if (
-                black_knight.file + pos,
-                black_knight.rank - pos,
-            ) in king_moves:
-                continue
-            if (
-                black_knight.file + pos == black_king.file + pos
-                and black_knight.rank - pos == black_king.rank - pos
-            ):
-                king_moves.append((black_king.file + pos, black_king.rank - pos))
-            if (
-                black_knight.file - pos,
-                black_knight.rank + pos,
-            ) in king_moves:
-                continue
-            if (
-                black_knight.file - pos == black_king.file - pos
-                and black_knight.rank + pos == black_king.rank + pos
-            ):
-                king_moves.append((black_king.file - pos, black_king.rank + pos))
-            if (
-                black_knight.file - pos,
-                black_knight.rank + pos,
-            ) in king_moves:
-                continue
-            if (
-                black_knight.file - pos == black_king.file - pos
-                and black_knight.rank - pos == black_king.rank - pos
-            ):
-                king_moves.append((black_king.file - pos, black_king.rank - pos))
+                has_piece = True
+                break
         for black_bishop in black_bishops:
             if (
-                black_bishop.file + pos,
-                black_bishop.rank + pos,
-            ) in king_moves:
-                continue
-            if (
-                black_bishop.file + pos == black_king.file + pos
-                and black_bishop.rank + pos == black_king.rank + pos
+                not (
+                    cur_move_file,
+                    cur_move_file,
+                )
+                in king_moves
+            ) and (
+                black_bishop.file == cur_move_file
+                and black_bishop.rank == cur_move_rank
             ):
-                king_moves.append((black_king.file + pos, black_king.rank + pos))
-            if (
-                black_bishop.file + pos,
-                black_bishop.rank - pos,
-            ) in king_moves:
-                continue
-            if (
-                black_bishop.file + pos == black_king.file + pos
-                and black_bishop.rank - pos == black_king.rank - pos
-            ):
-                king_moves.append((black_king.file + pos, black_king.rank - pos))
-            if (
-                black_bishop.file - pos,
-                black_bishop.rank + pos,
-            ) in king_moves:
-                continue
-            if (
-                black_bishop.file - pos == black_king.file - pos
-                and black_bishop.rank + pos == black_king.rank + pos
-            ):
-                king_moves.append((black_king.file - pos, black_king.rank + pos))
-            if (
-                black_bishop.file - pos,
-                black_bishop.rank + pos,
-            ) in king_moves:
-                continue
-            if (
-                black_bishop.file - pos == black_king.file - pos
-                and black_bishop.rank - pos == black_king.rank - pos
-            ):
-                king_moves.append((black_king.file - pos, black_king.rank - pos))
+                has_piece = True
+                break
         for black_rook in black_rooks:
             if (
-                black_rook.file + pos,
-                black_rook.rank + pos,
-            ) in king_moves:
-                continue
-            if (
-                black_rook.file + pos == black_king.file + pos
-                and black_rook.rank + pos == black_king.rank + pos
+                not (
+                    cur_move_file,
+                    cur_move_file,
+                )
+                in king_moves
+            ) and (
+                black_rook.file == cur_move_file and black_rook.rank == cur_move_rank
             ):
-                king_moves.append((black_king.file + pos, black_king.rank + pos))
-            if (
-                black_rook.file + pos,
-                black_rook.rank - pos,
-            ) in king_moves:
-                continue
-            if (
-                black_rook.file + pos == black_king.file + pos
-                and black_rook.rank - pos == black_king.rank - pos
-            ):
-                king_moves.append((black_king.file + pos, black_king.rank - pos))
-            if (
-                black_rook.file - pos,
-                black_rook.rank + pos,
-            ) in king_moves:
-                continue
-            if (
-                black_rook.file - pos == black_king.file - pos
-                and black_rook.rank + pos == black_king.rank + pos
-            ):
-                king_moves.append((black_king.file - pos, black_king.rank + pos))
-            if (
-                black_rook.file - pos,
-                black_rook.rank + pos,
-            ) in king_moves:
-                continue
-            if (
-                black_rook.file - pos == black_king.file - pos
-                and black_rook.rank - pos == black_king.rank - pos
-            ):
-                king_moves.append((black_king.file - pos, black_king.rank - pos))
+                has_piece = True
+                break
         for black_queen in black_queens:
             if (
-                black_queen.file + pos,
-                black_queen.rank + pos,
-            ) in king_moves:
-                continue
-            if (
-                black_queen.file + pos == black_king.file + pos
-                and black_queen.rank + pos == black_king.rank + pos
+                not (
+                    cur_move_file,
+                    cur_move_rank,
+                )
+                in king_moves
+            ) and (
+                black_queen.file == cur_move_file and black_queen.rank == cur_move_rank
             ):
-                king_moves.append((black_king.file + pos, black_king.rank + pos))
-            if (
-                black_queen.file + pos,
-                black_queen.rank - pos,
-            ) in king_moves:
-                continue
-            if (
-                black_queen.file + pos == black_king.file + pos
-                and black_queen.rank - pos == black_king.rank - pos
-            ):
-                king_moves.append((black_king.file + pos, black_king.rank - pos))
-            if (
-                black_queen.file - pos,
-                black_queen.rank + pos,
-            ) in king_moves:
-                continue
-            if (
-                black_queen.file - pos == black_king.file - pos
-                and black_queen.rank + pos == black_king.rank + pos
-            ):
-                king_moves.append((black_king.file - pos, black_king.rank + pos))
-            if (
-                black_queen.file - pos,
-                black_queen.rank - pos,
-            ) in king_moves:
-                continue
-            if (
-                black_queen.file - pos == black_king.file - pos
-                and black_queen.rank - pos == black_king.rank - pos
-            ):
-                king_moves.append((black_king.file - pos, black_king.rank - pos))
+                has_piece = True
+                break
+        if black_king.file == cur_move_file and black_king.rank == cur_move_rank:
+            has_piece = True
+        if not has_piece:
+            king_moves.append((cur_move_file, cur_move_rank))
     return king_moves
 
 
@@ -1675,7 +1540,7 @@ def main():
                         if len(king_moves) != 0:
                             is_checkmate = False
                         king_moves_shadow = king_moves
-                        capturable_king_moves(
+                        king_moves_shadow = capturable_king_moves(
                             white_pawns,
                             white_knights,
                             white_bishops,
