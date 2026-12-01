@@ -44,6 +44,7 @@ class Pawn(pg.sprite.Sprite):
         self.rect.left = (self.file - 1) * 50
         self.rect.top = (8 - self.rank) * 50
         self.is_white = is_white
+        self.is_pinned = False
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
         return (
@@ -82,6 +83,7 @@ class Knight(pg.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect.left = (self.file - 1) * 50
         self.rect.top = (8 - self.rank) * 50
+        self.is_pinned = False
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
         return (
@@ -129,6 +131,7 @@ class Bishop(pg.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect.left = (self.file - 1) * 50
         self.rect.top = (8 - self.rank) * 50
+        self.is_pinned = False
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
         if move_file > self.file:
@@ -168,6 +171,7 @@ class Rook(pg.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect.left = (self.file - 1) * 50
         self.rect.top = (8 - self.rank) * 50
+        self.is_pinned = False
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
         return move_file == self.file or move_rank == self.rank
@@ -198,6 +202,7 @@ class Queen(Rook, Bishop):
         self.rect = self.image.get_rect()
         self.rect.left = (self.file - 1) * 50
         self.rect.top = (8 - self.rank) * 50
+        self.is_pinned = False
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
         return Rook.allowed_move(self, move_file, move_rank) or Bishop.allowed_move(
@@ -316,9 +321,6 @@ class WhiteBishops(_BishopGroupBase):
                     self, image_file="assets/w_bishop_png_128px.png", file=file, rank=1
                 )
             )
-        self.add(
-            Bishop(self, image_file="assets/w_bishop_png_128px.png", file=file, rank=3)
-        )
 
 
 class WhiteRooks(_RookGroupBase):
@@ -328,7 +330,6 @@ class WhiteRooks(_RookGroupBase):
             self.add(
                 Rook(self, image_file="assets/w_rook_png_128px.png", file=file, rank=1)
             )
-        self.add(Rook(self, image_file="assets/w_rook_png_128px.png", file=6, rank=5))
 
 
 class WhiteQueens(_QueenGroupBase):
@@ -341,16 +342,15 @@ class BlackPawns(_PawnGroupBase):
     def __init__(self) -> None:
         super().__init__()
         for file in range(1, 9):
-            if file not in [5, 6]:
-                self.add(
-                    Pawn(
-                        self,
-                        image_file="assets/b_pawn_png_128px.png",
-                        file=file,
-                        rank=7,
-                        is_white=False,
-                    )
+            self.add(
+                Pawn(
+                    self,
+                    image_file="assets/b_pawn_png_128px.png",
+                    file=file,
+                    rank=7,
+                    is_white=False,
                 )
+            )
 
 
 class BlackKnights(_KnightGroupBase):
@@ -1277,6 +1277,170 @@ def allowed_king_moves(
     return king_moves
 
 
+def check_horizontal_pin(
+    selected_piece: Piece,
+    black_pawns: BlackPawns,
+    black_knights: BlackKnights,
+    black_bishops: BlackBishops,
+    black_rooks: BlackRooks,
+    black_queens: BlackQueens,
+    black_king: King,
+):
+    is_pinned = False
+    for black_pawn in black_pawns:
+        if (
+            black_pawn.rank == black_king.rank
+            and abs(black_pawn.file - black_king.file) < selected_piece.file
+        ):
+            black_pawn.is_pinned = True
+            is_pinned = True
+        else:
+            black_pawn.is_pinned = False
+    for black_knight in black_knights:
+        if (
+            black_knight.rank == black_king.rank
+            and abs(black_knight.file - black_king.file) < selected_piece.file
+        ):
+            black_knight.is_pinned = True
+            is_pinned = True
+        else:
+            black_knight.is_pinned = False
+    for black_bishop in black_bishops:
+        if (
+            black_bishop.rank == black_king.rank
+            and abs(black_bishop.file - black_king.file) < selected_piece.file
+        ):
+            black_bishop.is_pinned = True
+            is_pinned = True
+        else:
+            black_bishop.is_pinned = False
+    for black_rook in black_rooks:
+        if (
+            black_rook.rank == black_king.rank
+            and abs(black_rook.file - black_king.file) < selected_piece.file
+        ):
+            black_rook.is_pinned = True
+            is_pinned = True
+        else:
+            black_rook.is_pinned = False
+    for black_queen in black_queens:
+        if (
+            black_queen.rank == black_king.rank
+            and abs(black_queen.file - black_king.file) < selected_piece.file
+        ):
+            black_queen.is_pinned = True
+            is_pinned = True
+        else:
+            black_queen.is_pinned = False
+    return is_pinned
+
+
+def check_vertical_pin(
+    selected_piece: Piece,
+    black_knights: BlackKnights,
+    black_bishops: BlackBishops,
+    black_rooks: BlackRooks,
+    black_queens: BlackQueens,
+    black_king: King,
+):
+    is_pinned = False
+    for black_knight in black_knights:
+        if (
+            black_knight.file == black_king.file
+            and abs(black_knight.rank - black_king.rank) < selected_piece.rank
+        ):
+            black_knight.is_pinned = True
+            is_pinned = True
+        else:
+            black_knight.is_pinned = False
+    for black_bishop in black_bishops:
+        if (
+            black_bishop.file == black_king.file
+            and abs(black_bishop.rank - black_king.rank) < selected_piece.rank
+        ):
+            black_bishop.is_pinned = True
+            is_pinned = True
+        else:
+            black_bishop.is_pinned = False
+    for black_rook in black_rooks:
+        if (
+            black_rook.file == black_king.file
+            and abs(black_king.rank - selected_piece.rank) < black_rook.rank
+        ):
+            black_rook.is_pinned = True
+            is_pinned = True
+        else:
+            black_rook.is_pinned = False
+    for black_queen in black_queens:
+        if (
+            black_queen.file == black_king.file
+            and abs(black_king.rank - selected_piece.rank) < black_queen.rank
+        ):
+            black_queen.is_pinned = True
+            is_pinned = True
+        else:
+            black_queen.is_pinned = False
+    return is_pinned
+
+
+def check_diag_pin(
+    selected_piece: Piece,
+    black_pawns: BlackPawns,
+    black_knights: BlackKnights,
+    black_bishops: BlackBishops,
+    black_rooks: BlackRooks,
+    black_queens: BlackQueens,
+    black_king: King,
+):
+    is_pinned = False
+    for black_pawn in black_pawns:
+        if (
+            abs(black_pawn.rank - black_king.rank) < selected_piece.rank
+            and abs(black_pawn.file - black_king.file) < selected_piece.file
+        ):
+            black_pawn.is_pinned = True
+            is_pinned = True
+        else:
+            black_pawn.is_pinned = False
+    for black_knight in black_knights:
+        if (
+            abs(black_knight.rank - black_king.rank) < selected_piece.rank
+            and abs(black_knight.file - black_king.file) < selected_piece.file
+        ):
+            black_knight.is_pinned = True
+            is_pinned = True
+        else:
+            black_knight.is_pinned = False
+    for black_bishop in black_bishops:
+        if (
+            abs(black_bishop.rank - black_king.rank) < selected_piece.rank
+            and abs(black_bishop.file - black_king.file) < selected_piece.file
+        ):
+            black_bishop.is_pinned = True
+            is_pinned = True
+        else:
+            black_bishop.is_pinned = False
+    for black_rook in black_rooks:
+        if (
+            abs(black_rook.rank - black_king.rank) < selected_piece.rank
+            and abs(black_rook.file - black_king.file) < selected_piece.file
+        ):
+            black_rook.is_pinned = True
+            is_pinned = True
+        else:
+            black_rook.is_pinned = False
+    for black_queen in black_queens:
+        if (
+            abs(black_queen.rank - black_king.rank) < selected_piece.rank
+            and abs(black_queen.file - black_king.file) < selected_piece.file
+        ):
+            black_queen.is_pinned = True
+            is_pinned = True
+        else:
+            black_queen.is_pinned = False
+    return is_pinned
+
+
 def main():
     pg.init()
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -1301,6 +1465,12 @@ def main():
         for event in pg.event.get():
             if event.type == pg.MOUSEBUTTONDOWN:
                 if selected_piece:
+                    if (
+                        isinstance(selected_piece, (Pawn, Knight, Bishop, Rook, Queen))
+                        and selected_piece.is_pinned
+                    ):
+                        selected_piece = None
+                        continue
                     move_file: int = 0
                     move_rank: int = 0
                     for square in squares:
@@ -1468,6 +1638,43 @@ def main():
                         print(
                             f"piece ({selected_piece.file}, {selected_piece.rank}) tried to move to ({move_file}, {move_rank})"
                         )
+                    is_pinned = False
+                    if isinstance(selected_piece, (Bishop, Queen)):
+                        is_pinned = check_diag_pin(
+                            selected_piece,
+                            black_pawns,
+                            black_knights,
+                            black_bishops,
+                            black_rooks,
+                            black_queens,
+                            black_king,
+                        )
+                    elif isinstance(selected_piece, (Rook, Queen)):
+                        if (
+                            move_file == selected_piece.file
+                            and move_file == black_king.file
+                        ):
+                            is_pinned = check_vertical_pin(
+                                selected_piece,
+                                black_knights,
+                                black_bishops,
+                                black_rooks,
+                                black_queens,
+                                black_king,
+                            )
+                        elif (
+                            move_rank == selected_piece.rank
+                            and move_rank == black_king.rank
+                        ):
+                            is_pinned = check_horizontal_pin(
+                                selected_piece,
+                                black_pawns,
+                                black_knights,
+                                black_bishops,
+                                black_rooks,
+                                black_queens,
+                                black_king,
+                            )
                     selected_piece = None
                     is_check, checking_piece = check_is_check(
                         white_pawns,
@@ -1478,7 +1685,7 @@ def main():
                         black_king,
                     )
 
-                    if is_check and checking_piece is not None:
+                    if is_check and checking_piece is not None and not is_pinned:
                         is_checkmate = True
                         print("opponent is in check")
 
