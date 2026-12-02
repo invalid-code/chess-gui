@@ -44,7 +44,8 @@ class Pawn(pg.sprite.Sprite):
         self.rect.left = (self.file - 1) * 50
         self.rect.top = (8 - self.rank) * 50
         self.is_white = is_white
-        self.is_pinned = False
+        self.is_pinned: bool = False
+        self.is_en_passant: bool = False
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
         return (
@@ -351,6 +352,15 @@ class BlackPawns(_PawnGroupBase):
                     is_white=False,
                 )
             )
+        self.add(
+            Pawn(
+                self,
+                image_file="assets/b_pawn_png_128px.png",
+                file=5,
+                rank=4,
+                is_white=False,
+            )
+        )
 
 
 class BlackKnights(_KnightGroupBase):
@@ -890,44 +900,6 @@ def check_is_check(
     return is_check, checking_piece
 
 
-def check_pawn_blocked(
-    selected_piece: Piece,
-    white_pawns: WhitePawns,
-    white_knights: WhiteKnights,
-    white_bishops: WhiteBishops,
-    white_rooks: WhiteRooks,
-    white_queens: WhiteQueens,
-    white_king: King,
-    move_file: int,
-):
-    is_moving_blocked = False
-    for white_pawn in white_pawns:
-        if selected_piece == white_pawn:
-            continue
-        if white_pawn.file == move_file and white_pawn.rank > selected_piece.rank:
-            is_moving_blocked = True
-            break
-    for white_knight in white_knights:
-        if white_knight.file == move_file and white_knight.rank > selected_piece.rank:
-            is_moving_blocked = True
-            break
-    for white_bishop in white_bishops:
-        if white_bishop.file == move_file and white_bishop.rank > selected_piece.rank:
-            is_moving_blocked = True
-            break
-    for white_rook in white_rooks:
-        if white_rook.file == move_file and white_rook.rank > selected_piece.rank:
-            is_moving_blocked = True
-            break
-    for white_queen in white_queens:
-        if white_queen.file == move_file and white_queen.rank > selected_piece.rank:
-            is_moving_blocked = True
-            break
-    if white_king.file == move_file and white_king.rank > selected_piece.rank:
-        is_moving_blocked = True
-    return is_moving_blocked
-
-
 def check_moving_occupied(
     white_pawns: WhitePawns,
     white_knights: WhiteKnights,
@@ -1461,6 +1433,8 @@ def main():
     game_running = True
     is_check = False
     is_checkmate = False
+    has_en_passant = False
+    is_player_turn = True
     while game_running:
         for event in pg.event.get():
             if event.type == pg.MOUSEBUTTONDOWN:
@@ -1610,26 +1584,25 @@ def main():
                                     move_rank,
                                 )
 
-                        if (
-                            isinstance(selected_piece, Pawn)
-                            and selected_piece.first_move
-                        ):
-                            is_moving_blocked = check_pawn_blocked(
-                                selected_piece,
-                                white_pawns,
-                                white_knights,
-                                white_bishops,
-                                white_rooks,
-                                white_queens,
-                                white_king,
-                                move_file,
-                            )
                         if is_moving_blocked:
                             print(
                                 f"piece ({selected_piece.file}, {selected_piece.rank}) tried to across pieces"
                             )
                             selected_piece = None
                             continue
+
+                        if (
+                            isinstance(selected_piece, Pawn)
+                            and abs(selected_piece.rank - move_rank) > 1
+                            and selected_piece.first_move
+                        ):
+                            for black_pawn in black_pawns:
+                                if (
+                                    move_file == black_pawn.file + 1
+                                    or move_file == black_pawn.file - 1
+                                ) and move_rank == black_pawn.rank:
+                                    selected_piece.is_en_passant = True
+                                    has_en_passant = True
                         print(
                             f"moving ({selected_piece.file}, {selected_piece.rank}) to ({move_file}, {move_rank})"
                         )
