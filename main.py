@@ -428,93 +428,198 @@ def check_horizontal(
     white_rooks: WhiteRooks,
     white_queens: WhiteQueens,
     white_king: King,
+    black_pawns: BlackPawns,
+    black_knights: BlackKnights,
+    black_bishops: BlackBishops,
+    black_rooks: BlackRooks,
+    black_queens: BlackQueens,
+    black_king: King,
+    is_playing_white: bool,
     move_file: int,
     move_rank: int,
 ):
-    if selected_piece.file < move_file:
-        # going right
-        for white_pawn in white_pawns:
-            if white_pawn.rank == move_rank and (
-                white_pawn.file < move_file and selected_piece.file < white_pawn.file
+    if is_playing_white:
+        if selected_piece.file < move_file:
+            # going right
+            for white_pawn in white_pawns:
+                if white_pawn.rank == move_rank and (
+                    white_pawn.file < move_file
+                    and selected_piece.file < white_pawn.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_knight in white_knights:
+                if white_knight.rank == move_rank and (
+                    white_knight.file < move_file
+                    and selected_piece.file < white_knight.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_bishop in white_bishops:
+                if white_bishop.rank == move_rank and (
+                    white_bishop.file < move_file
+                    and selected_piece.file < white_bishop.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_rook in white_rooks:
+                if selected_piece == white_rook:
+                    continue
+                if white_rook.rank == move_rank and (
+                    white_rook.file < move_file
+                    and selected_piece.file < white_rook.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_queen in white_queens:
+                if selected_piece == white_queen:
+                    continue
+                if white_queen.rank == move_rank and (
+                    white_queen.file < move_file
+                    and selected_piece.file < white_queen.file
+                ):
+                    is_moving_blocked = True
+                    break
+            if white_king.rank == move_rank and (
+                white_king.file < move_file and selected_piece.file < white_king.file
             ):
                 is_moving_blocked = True
-                break
-        for white_knight in white_knights:
-            if white_knight.rank == move_rank and (
-                white_knight.file < move_file
-                and selected_piece.file < white_knight.file
+        else:
+            # going left
+            for white_pawn in white_pawns:
+                if white_pawn.rank == move_rank and (
+                    white_pawn.file > move_file
+                    and selected_piece.file > white_pawn.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_knight in white_knights:
+                if white_knight.rank == move_rank and (
+                    white_knight.file > move_file
+                    and selected_piece.file > white_knight.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_bishop in white_bishops:
+                if white_bishop.rank == move_rank and (
+                    white_bishop.file > move_file
+                    and selected_piece.file > white_bishop.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_rook in white_rooks:
+                if selected_piece == white_rook:
+                    continue
+                if white_rook.rank == move_rank and (
+                    white_rook.file > move_file
+                    and selected_piece.file > white_rook.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_queen in white_queens:
+                if selected_piece == white_queen:
+                    continue
+                if white_queen.rank == move_rank and (
+                    white_queen.file > move_file
+                    and selected_piece.file > white_queen.file
+                ):
+                    is_moving_blocked = True
+                    break
+            if white_king.rank == move_rank and (
+                white_king.file > move_file and selected_piece.file > white_king.file
             ):
                 is_moving_blocked = True
-                break
-        for white_bishop in white_bishops:
-            if white_bishop.rank == move_rank and (
-                white_bishop.file < move_file
-                and selected_piece.file < white_bishop.file
-            ):
-                is_moving_blocked = True
-                break
-        for white_rook in white_rooks:
-            if selected_piece == white_rook:
-                continue
-            if white_rook.rank == move_rank and (
-                white_rook.file < move_file and selected_piece.file < white_rook.file
-            ):
-                is_moving_blocked = True
-                break
-        for white_queen in white_queens:
-            if selected_piece == white_queen:
-                continue
-            if white_queen.rank == move_rank and (
-                white_queen.file < move_file and selected_piece.file < white_queen.file
-            ):
-                is_moving_blocked = True
-                break
-        if white_king.rank == move_rank and (
-            white_king.file < move_file and selected_piece.file < white_king.file
-        ):
-            is_moving_blocked = True
     else:
-        # going left
-        for white_pawn in white_pawns:
-            if white_pawn.rank == move_rank and (
-                white_pawn.file > move_file and selected_piece.file > white_pawn.file
+        if selected_piece.file < move_file:
+            # going right
+            for black_pawn in black_pawns:
+                if black_pawn.rank == move_rank and (
+                    black_pawn.file < move_file
+                    and selected_piece.file < black_pawn.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_knight in black_knights:
+                if black_knight.rank == move_rank and (
+                    black_knight.file < move_file
+                    and selected_piece.file < black_knight.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_bishop in black_bishops:
+                if black_bishop.rank == move_rank and (
+                    black_bishop.file < move_file
+                    and selected_piece.file < black_bishop.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_rook in black_rooks:
+                if selected_piece == black_rook:
+                    continue
+                if black_rook.rank == move_rank and (
+                    black_rook.file < move_file
+                    and selected_piece.file < black_rook.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_queen in black_queens:
+                if selected_piece == black_queen:
+                    continue
+                if black_queen.rank == move_rank and (
+                    black_queen.file < move_file
+                    and selected_piece.file < black_queen.file
+                ):
+                    is_moving_blocked = True
+                    break
+            if black_king.rank == move_rank and (
+                black_king.file < move_file and selected_piece.file < black_king.file
             ):
                 is_moving_blocked = True
-                break
-        for white_knight in white_knights:
-            if white_knight.rank == move_rank and (
-                white_knight.file > move_file
-                and selected_piece.file > white_knight.file
+        else:
+            # going left
+            for black_pawn in black_pawns:
+                if black_pawn.rank == move_rank and (
+                    black_pawn.file > move_file
+                    and selected_piece.file > black_pawn.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_knight in black_knights:
+                if black_knight.rank == move_rank and (
+                    black_knight.file > move_file
+                    and selected_piece.file > black_knight.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_bishop in black_bishops:
+                if black_bishop.rank == move_rank and (
+                    black_bishop.file > move_file
+                    and selected_piece.file > black_bishop.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_rook in black_rooks:
+                if selected_piece == black_rook:
+                    continue
+                if black_rook.rank == move_rank and (
+                    black_rook.file > move_file
+                    and selected_piece.file > black_rook.file
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_queen in black_queens:
+                if selected_piece == black_queen:
+                    continue
+                if black_queen.rank == move_rank and (
+                    black_queen.file > move_file
+                    and selected_piece.file > black_queen.file
+                ):
+                    is_moving_blocked = True
+                    break
+            if black_king.rank == move_rank and (
+                black_king.file > move_file and selected_piece.file > black_king.file
             ):
                 is_moving_blocked = True
-                break
-        for white_bishop in white_bishops:
-            if white_bishop.rank == move_rank and (
-                white_bishop.file > move_file
-                and selected_piece.file > white_bishop.file
-            ):
-                is_moving_blocked = True
-                break
-        for white_rook in white_rooks:
-            if selected_piece == white_rook:
-                continue
-            if white_rook.rank == move_rank and (
-                white_rook.file > move_file and selected_piece.file > white_rook.file
-            ):
-                is_moving_blocked = True
-                break
-        for white_queen in white_queens:
-            if selected_piece == white_queen:
-                continue
-            if white_queen.rank == move_rank and (
-                white_queen.file > move_file and selected_piece.file > white_queen.file
-            ):
-                is_moving_blocked = True
-                break
-        if white_king.rank == move_rank and (
-            white_king.file > move_file and selected_piece.file > white_king.file
-        ):
-            is_moving_blocked = True
     return is_moving_blocked
 
 
@@ -527,93 +632,198 @@ def check_vertical(
     white_rooks: WhiteRooks,
     white_queens: WhiteQueens,
     white_king: King,
+    black_pawns: BlackPawns,
+    black_knights: BlackKnights,
+    black_bishops: BlackBishops,
+    black_rooks: BlackRooks,
+    black_queens: BlackQueens,
+    black_king: King,
+    is_playing_white: bool,
     move_file: int,
     move_rank: int,
 ):
-    if selected_piece.rank < move_rank:
-        # going up
-        for white_pawn in white_pawns:
-            if white_pawn.file == move_file and (
-                white_pawn.rank < move_rank and selected_piece.rank < white_pawn.rank
+    if is_playing_white:
+        if selected_piece.rank < move_rank:
+            # going up
+            for white_pawn in white_pawns:
+                if white_pawn.file == move_file and (
+                    white_pawn.rank < move_rank
+                    and selected_piece.rank < white_pawn.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_knight in white_knights:
+                if white_knight.file == move_file and (
+                    white_knight.rank < move_rank
+                    and selected_piece.rank < white_knight.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_bishop in white_bishops:
+                if white_bishop.file == move_file and (
+                    white_bishop.rank < move_rank
+                    and selected_piece.rank < white_bishop.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_rook in white_rooks:
+                if selected_piece == white_rook:
+                    continue
+                if white_rook.file == move_file and (
+                    white_rook.rank < move_rank
+                    and selected_piece.rank < white_rook.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_queen in white_queens:
+                if selected_piece == white_queen:
+                    continue
+                if white_queen.file == move_file and (
+                    white_queen.rank < move_rank
+                    and selected_piece.rank < white_queen.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            if white_king.file == move_file and (
+                white_king.rank < move_rank and selected_piece.rank < white_king.rank
             ):
                 is_moving_blocked = True
-                break
-        for white_knight in white_knights:
-            if white_knight.file == move_file and (
-                white_knight.rank < move_rank
-                and selected_piece.rank < white_knight.rank
+        else:
+            # going down
+            for white_pawn in white_pawns:
+                if white_pawn.file == move_file and (
+                    white_pawn.rank > move_rank
+                    and selected_piece.rank > white_pawn.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_knight in white_knights:
+                if white_knight.file == move_file and (
+                    white_knight.rank > move_rank
+                    and selected_piece.rank > white_knight.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_bishop in white_bishops:
+                if white_bishop.file == move_file and (
+                    white_bishop.rank > move_rank
+                    and selected_piece.rank > white_bishop.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_rook in white_rooks:
+                if selected_piece == white_rook:
+                    continue
+                if white_rook.file == move_file and (
+                    white_rook.rank > move_rank
+                    and selected_piece.rank > white_rook.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for white_queen in white_queens:
+                if selected_piece == white_queen:
+                    continue
+                if white_queen.file == move_file and (
+                    white_queen.rank > move_rank
+                    and selected_piece.rank > white_queen.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            if white_king.file == move_file and (
+                white_king.rank > move_rank and selected_piece.rank > white_king.rank
             ):
                 is_moving_blocked = True
-                break
-        for white_bishop in white_bishops:
-            if white_bishop.file == move_file and (
-                white_bishop.rank < move_rank
-                and selected_piece.rank < white_bishop.rank
-            ):
-                is_moving_blocked = True
-                break
-        for white_rook in white_rooks:
-            if selected_piece == white_rook:
-                continue
-            if white_rook.file == move_file and (
-                white_rook.rank < move_rank and selected_piece.rank < white_rook.rank
-            ):
-                is_moving_blocked = True
-                break
-        for white_queen in white_queens:
-            if selected_piece == white_queen:
-                continue
-            if white_queen.file == move_file and (
-                white_queen.rank < move_rank and selected_piece.rank < white_queen.rank
-            ):
-                is_moving_blocked = True
-                break
-        if white_king.file == move_file and (
-            white_king.rank < move_rank and selected_piece.rank < white_king.rank
-        ):
-            is_moving_blocked = True
     else:
-        # going down
-        for white_pawn in white_pawns:
-            if white_pawn.file == move_file and (
-                white_pawn.rank > move_rank and selected_piece.rank > white_pawn.rank
+        if selected_piece.rank < move_rank:
+            # going up
+            for black_pawn in black_pawns:
+                if black_pawn.file == move_file and (
+                    black_pawn.rank < move_rank
+                    and selected_piece.rank < black_pawn.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_knight in black_knights:
+                if black_knight.file == move_file and (
+                    black_knight.rank < move_rank
+                    and selected_piece.rank < black_knight.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_bishop in black_bishops:
+                if black_bishop.file == move_file and (
+                    black_bishop.rank < move_rank
+                    and selected_piece.rank < black_bishop.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_rook in black_rooks:
+                if selected_piece == black_rook:
+                    continue
+                if black_rook.file == move_file and (
+                    black_rook.rank < move_rank
+                    and selected_piece.rank < black_rook.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_queen in black_queens:
+                if selected_piece == black_queen:
+                    continue
+                if black_queen.file == move_file and (
+                    black_queen.rank < move_rank
+                    and selected_piece.rank < black_queen.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            if black_king.file == move_file and (
+                black_king.rank < move_rank and selected_piece.rank < black_king.rank
             ):
                 is_moving_blocked = True
-                break
-        for white_knight in white_knights:
-            if white_knight.file == move_file and (
-                white_knight.rank > move_rank
-                and selected_piece.rank > white_knight.rank
+        else:
+            # going down
+            for black_pawn in black_pawns:
+                if black_pawn.file == move_file and (
+                    black_pawn.rank > move_rank
+                    and selected_piece.rank > black_pawn.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_knight in black_knights:
+                if black_knight.file == move_file and (
+                    black_knight.rank > move_rank
+                    and selected_piece.rank > black_knight.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_bishop in black_bishops:
+                if black_bishop.file == move_file and (
+                    black_bishop.rank > move_rank
+                    and selected_piece.rank > black_bishop.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_rook in black_rooks:
+                if selected_piece == black_rook:
+                    continue
+                if black_rook.file == move_file and (
+                    black_rook.rank > move_rank
+                    and selected_piece.rank > black_rook.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            for black_queen in black_queens:
+                if selected_piece == black_queen:
+                    continue
+                if black_queen.file == move_file and (
+                    black_queen.rank > move_rank
+                    and selected_piece.rank > black_queen.rank
+                ):
+                    is_moving_blocked = True
+                    break
+            if black_king.file == move_file and (
+                black_king.rank > move_rank and selected_piece.rank > black_king.rank
             ):
                 is_moving_blocked = True
-                break
-        for white_bishop in white_bishops:
-            if white_bishop.file == move_file and (
-                white_bishop.rank > move_rank
-                and selected_piece.rank > white_bishop.rank
-            ):
-                is_moving_blocked = True
-                break
-        for white_rook in white_rooks:
-            if selected_piece == white_rook:
-                continue
-            if white_rook.file == move_file and (
-                white_rook.rank > move_rank and selected_piece.rank > white_rook.rank
-            ):
-                is_moving_blocked = True
-                break
-        for white_queen in white_queens:
-            if selected_piece == white_queen:
-                continue
-            if white_queen.file == move_file and (
-                white_queen.rank > move_rank and selected_piece.rank > white_queen.rank
-            ):
-                is_moving_blocked = True
-                break
-        if white_king.file == move_file and (
-            white_king.rank > move_rank and selected_piece.rank > white_king.rank
-        ):
-            is_moving_blocked = True
     return is_moving_blocked
 
 
@@ -626,73 +836,158 @@ def check_lower_left(
     white_rooks: WhiteRooks,
     white_queens: WhiteQueens,
     white_king: King,
+    black_pawns: BlackPawns,
+    black_knights: BlackKnights,
+    black_bishops: BlackBishops,
+    black_rooks: BlackRooks,
+    black_queens: BlackQueens,
+    black_king: King,
+    is_playing_white: bool,
     move_file: int,
     move_rank: int,
 ):
-    for white_pawn in white_pawns:
-        if abs(white_pawn.rank - move_rank) == abs(white_pawn.file - move_file) and (
-            (white_pawn.rank > move_rank and white_pawn.file > move_file)
+    if is_playing_white:
+        for white_pawn in white_pawns:
+            if abs(white_pawn.rank - move_rank) == abs(
+                white_pawn.file - move_file
+            ) and (
+                (white_pawn.rank > move_rank and white_pawn.file > move_file)
+                and (
+                    selected_piece.rank > white_pawn.rank
+                    and selected_piece.file > white_pawn.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_knight in white_knights:
+            if abs(white_knight.rank - move_rank) == abs(
+                white_knight.file - move_file
+            ) and (
+                (white_knight.rank > move_rank and white_knight.file > move_file)
+                and (
+                    selected_piece.rank > white_knight.rank
+                    and selected_piece.file > white_knight.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_bishop in white_bishops:
+            if selected_piece == white_bishop:
+                continue
+            if abs(white_bishop.rank - move_rank) == abs(
+                white_bishop.file - move_file
+            ) and (
+                (white_bishop.rank > move_rank and white_bishop.file > move_file)
+                and (
+                    selected_piece.rank > white_bishop.rank
+                    and selected_piece.file > white_bishop.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_rook in white_rooks:
+            if abs(white_rook.rank - move_rank) == abs(
+                white_rook.file - move_file
+            ) and (
+                (white_rook.rank > move_rank and white_rook.file > move_file)
+                and (
+                    selected_piece.rank > white_rook.rank
+                    and selected_piece.file > white_rook.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_queen in white_queens:
+            if abs(white_queen.rank - move_rank) == abs(
+                white_queen.file - move_file
+            ) and (
+                (white_queen.rank > move_rank and white_queen.file > move_file)
+                and (
+                    selected_piece.rank > white_queen.rank
+                    and selected_piece.file > white_queen.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        if abs(white_king.rank - move_rank) == abs(white_king.file - move_file) and (
+            (white_king.rank > move_rank and white_king.file > move_file)
             and (
-                selected_piece.rank > white_pawn.rank
-                and selected_piece.file > white_pawn.file
+                selected_piece.rank > white_king.rank
+                and selected_piece.file > white_king.file
             )
         ):
             is_moving_blocked = True
-            break
-    for white_knight in white_knights:
-        if abs(white_knight.rank - move_rank) == abs(
-            white_knight.file - move_file
-        ) and (
-            (white_knight.rank > move_rank and white_knight.file > move_file)
+    else:
+        for black_pawn in black_pawns:
+            if abs(black_pawn.rank - move_rank) == abs(
+                black_pawn.file - move_file
+            ) and (
+                (black_pawn.rank > move_rank and black_pawn.file > move_file)
+                and (
+                    selected_piece.rank > black_pawn.rank
+                    and selected_piece.file > black_pawn.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_knight in black_knights:
+            if abs(black_knight.rank - move_rank) == abs(
+                black_knight.file - move_file
+            ) and (
+                (black_knight.rank > move_rank and black_knight.file > move_file)
+                and (
+                    selected_piece.rank > black_knight.rank
+                    and selected_piece.file > black_knight.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_bishop in black_bishops:
+            if selected_piece == black_bishop:
+                continue
+            if abs(black_bishop.rank - move_rank) == abs(
+                black_bishop.file - move_file
+            ) and (
+                (black_bishop.rank > move_rank and black_bishop.file > move_file)
+                and (
+                    selected_piece.rank > black_bishop.rank
+                    and selected_piece.file > black_bishop.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_rook in black_rooks:
+            if abs(black_rook.rank - move_rank) == abs(
+                black_rook.file - move_file
+            ) and (
+                (black_rook.rank > move_rank and black_rook.file > move_file)
+                and (
+                    selected_piece.rank > black_rook.rank
+                    and selected_piece.file > black_rook.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_queen in black_queens:
+            if abs(black_queen.rank - move_rank) == abs(
+                black_queen.file - move_file
+            ) and (
+                (black_queen.rank > move_rank and black_queen.file > move_file)
+                and (
+                    selected_piece.rank > black_queen.rank
+                    and selected_piece.file > black_queen.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        if abs(black_king.rank - move_rank) == abs(black_king.file - move_file) and (
+            (black_king.rank > move_rank and black_king.file > move_file)
             and (
-                selected_piece.rank > white_knight.rank
-                and selected_piece.file > white_knight.file
+                selected_piece.rank > black_king.rank
+                and selected_piece.file > black_king.file
             )
         ):
             is_moving_blocked = True
-            break
-    for white_bishop in white_bishops:
-        if selected_piece == white_bishop:
-            continue
-        if abs(white_bishop.rank - move_rank) == abs(
-            white_bishop.file - move_file
-        ) and (
-            (white_bishop.rank > move_rank and white_bishop.file > move_file)
-            and (
-                selected_piece.rank > white_bishop.rank
-                and selected_piece.file > white_bishop.file
-            )
-        ):
-            is_moving_blocked = True
-            break
-    for white_rook in white_rooks:
-        if abs(white_rook.rank - move_rank) == abs(white_rook.file - move_file) and (
-            (white_rook.rank > move_rank and white_rook.file > move_file)
-            and (
-                selected_piece.rank > white_rook.rank
-                and selected_piece.file > white_rook.file
-            )
-        ):
-            is_moving_blocked = True
-            break
-    for white_queen in white_queens:
-        if abs(white_queen.rank - move_rank) == abs(white_queen.file - move_file) and (
-            (white_queen.rank > move_rank and white_queen.file > move_file)
-            and (
-                selected_piece.rank > white_queen.rank
-                and selected_piece.file > white_queen.file
-            )
-        ):
-            is_moving_blocked = True
-            break
-    if abs(white_king.rank - move_rank) == abs(white_king.file - move_file) and (
-        (white_king.rank > move_rank and white_king.file > move_file)
-        and (
-            selected_piece.rank > white_king.rank
-            and selected_piece.file > white_king.file
-        )
-    ):
-        is_moving_blocked = True
     return is_moving_blocked
 
 
@@ -705,73 +1000,158 @@ def check_upper_left(
     white_rooks: WhiteRooks,
     white_queens: WhiteQueens,
     white_king: King,
+    black_pawns: BlackPawns,
+    black_knights: BlackKnights,
+    black_bishops: BlackBishops,
+    black_rooks: BlackRooks,
+    black_queens: BlackQueens,
+    black_king: King,
+    is_playing_white: bool,
     move_file: int,
     move_rank: int,
 ):
-    for white_pawn in white_pawns:
-        if abs(white_pawn.rank - move_rank) == abs(white_pawn.file - move_file) and (
-            (white_pawn.rank < move_rank and white_pawn.file > move_file)
+    if is_playing_white:
+        for white_pawn in white_pawns:
+            if abs(white_pawn.rank - move_rank) == abs(
+                white_pawn.file - move_file
+            ) and (
+                (white_pawn.rank < move_rank and white_pawn.file > move_file)
+                and (
+                    selected_piece.rank < white_pawn.rank
+                    and selected_piece.file > white_pawn.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_knight in white_knights:
+            if abs(white_knight.rank - move_rank) == abs(
+                white_knight.file - move_file
+            ) and (
+                (white_knight.rank < move_rank and white_knight.file > move_file)
+                and (
+                    selected_piece.rank < white_knight.rank
+                    and selected_piece.file > white_knight.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_bishop in white_bishops:
+            if selected_piece == white_bishop:
+                continue
+            if abs(white_bishop.rank - move_rank) == abs(
+                white_bishop.file - move_file
+            ) and (
+                (white_bishop.rank < move_rank and white_bishop.file > move_file)
+                and (
+                    selected_piece.rank < white_bishop.rank
+                    and selected_piece.file > white_bishop.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_rook in white_rooks:
+            if abs(white_rook.rank - move_rank) == abs(
+                white_rook.file - move_file
+            ) and (
+                (white_rook.rank < move_rank and white_rook.file > move_file)
+                and (
+                    selected_piece.rank < white_rook.rank
+                    and selected_piece.file > white_rook.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_queen in white_queens:
+            if abs(white_queen.rank - move_rank) == abs(
+                white_queen.file - move_file
+            ) and (
+                (white_queen.rank < move_rank and white_queen.file > move_file)
+                and (
+                    selected_piece.rank < white_queen.rank
+                    and selected_piece.file > white_queen.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        if abs(white_king.rank - move_rank) == abs(white_king.file - move_file) and (
+            (white_king.rank < move_rank and white_king.file > move_file)
             and (
-                selected_piece.rank < white_pawn.rank
-                and selected_piece.file > white_pawn.file
+                selected_piece.rank < white_king.rank
+                and selected_piece.file > white_king.file
             )
         ):
             is_moving_blocked = True
-            break
-    for white_knight in white_knights:
-        if abs(white_knight.rank - move_rank) == abs(
-            white_knight.file - move_file
-        ) and (
-            (white_knight.rank < move_rank and white_knight.file > move_file)
+    else:
+        for black_pawn in black_pawns:
+            if abs(black_pawn.rank - move_rank) == abs(
+                black_pawn.file - move_file
+            ) and (
+                (black_pawn.rank < move_rank and black_pawn.file > move_file)
+                and (
+                    selected_piece.rank < black_pawn.rank
+                    and selected_piece.file > black_pawn.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_knight in black_knights:
+            if abs(black_knight.rank - move_rank) == abs(
+                black_knight.file - move_file
+            ) and (
+                (black_knight.rank < move_rank and black_knight.file > move_file)
+                and (
+                    selected_piece.rank < black_knight.rank
+                    and selected_piece.file > black_knight.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_bishop in black_bishops:
+            if selected_piece == black_bishop:
+                continue
+            if abs(black_bishop.rank - move_rank) == abs(
+                black_bishop.file - move_file
+            ) and (
+                (black_bishop.rank < move_rank and black_bishop.file > move_file)
+                and (
+                    selected_piece.rank < black_bishop.rank
+                    and selected_piece.file > black_bishop.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_rook in black_rooks:
+            if abs(black_rook.rank - move_rank) == abs(
+                black_rook.file - move_file
+            ) and (
+                (black_rook.rank < move_rank and black_rook.file > move_file)
+                and (
+                    selected_piece.rank < black_rook.rank
+                    and selected_piece.file > black_rook.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_queen in black_queens:
+            if abs(black_queen.rank - move_rank) == abs(
+                black_queen.file - move_file
+            ) and (
+                (black_queen.rank < move_rank and black_queen.file > move_file)
+                and (
+                    selected_piece.rank < black_queen.rank
+                    and selected_piece.file > black_queen.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        if abs(black_king.rank - move_rank) == abs(black_king.file - move_file) and (
+            (black_king.rank < move_rank and black_king.file > move_file)
             and (
-                selected_piece.rank < white_knight.rank
-                and selected_piece.file > white_knight.file
+                selected_piece.rank < black_king.rank
+                and selected_piece.file > black_king.file
             )
         ):
             is_moving_blocked = True
-            break
-    for white_bishop in white_bishops:
-        if selected_piece == white_bishop:
-            continue
-        if abs(white_bishop.rank - move_rank) == abs(
-            white_bishop.file - move_file
-        ) and (
-            (white_bishop.rank < move_rank and white_bishop.file > move_file)
-            and (
-                selected_piece.rank < white_bishop.rank
-                and selected_piece.file > white_bishop.file
-            )
-        ):
-            is_moving_blocked = True
-            break
-    for white_rook in white_rooks:
-        if abs(white_rook.rank - move_rank) == abs(white_rook.file - move_file) and (
-            (white_rook.rank < move_rank and white_rook.file > move_file)
-            and (
-                selected_piece.rank < white_rook.rank
-                and selected_piece.file > white_rook.file
-            )
-        ):
-            is_moving_blocked = True
-            break
-    for white_queen in white_queens:
-        if abs(white_queen.rank - move_rank) == abs(white_queen.file - move_file) and (
-            (white_queen.rank < move_rank and white_queen.file > move_file)
-            and (
-                selected_piece.rank < white_queen.rank
-                and selected_piece.file > white_queen.file
-            )
-        ):
-            is_moving_blocked = True
-            break
-    if abs(white_king.rank - move_rank) == abs(white_king.file - move_file) and (
-        (white_king.rank < move_rank and white_king.file > move_file)
-        and (
-            selected_piece.rank < white_king.rank
-            and selected_piece.file > white_king.file
-        )
-    ):
-        is_moving_blocked = True
     return is_moving_blocked
 
 
@@ -784,75 +1164,162 @@ def check_lower_right(
     white_rooks: WhiteRooks,
     white_queens: WhiteQueens,
     white_king: King,
+    black_pawns: BlackPawns,
+    black_knights: BlackKnights,
+    black_bishops: BlackBishops,
+    black_rooks: BlackRooks,
+    black_queens: BlackQueens,
+    black_king: King,
+    is_playing_white: bool,
     move_file: int,
     move_rank: int,
 ):
-    for white_pawn in white_pawns:
-        if abs(white_pawn.rank - move_rank) == abs(white_pawn.file - move_file) and (
-            (white_pawn.rank > move_rank and white_pawn.file < move_file)
+    if is_playing_white:
+        for white_pawn in white_pawns:
+            if abs(white_pawn.rank - move_rank) == abs(
+                white_pawn.file - move_file
+            ) and (
+                (white_pawn.rank > move_rank and white_pawn.file < move_file)
+                and (
+                    selected_piece.rank > white_pawn.rank
+                    and selected_piece.file < white_pawn.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_knight in white_knights:
+            if abs(white_knight.rank - move_rank) == abs(
+                white_knight.file - move_file
+            ) and (
+                (white_knight.rank > move_rank and white_knight.file < move_file)
+                and (
+                    selected_piece.rank > white_knight.rank
+                    and selected_piece.file < white_knight.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_bishop in white_bishops:
+            if selected_piece == white_bishop:
+                continue
+            if abs(white_bishop.rank - move_rank) == abs(
+                white_bishop.file - move_file
+            ) and (
+                (white_bishop.rank > move_rank and white_bishop.file < move_file)
+                and (
+                    selected_piece.rank > white_bishop.rank
+                    and selected_piece.file < white_bishop.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_rook in white_rooks:
+            if abs(white_rook.rank - move_rank) == abs(
+                white_rook.file - move_file
+            ) and (
+                (white_rook.rank > move_rank and white_rook.file < move_file)
+                and (
+                    selected_piece.rank > white_rook.rank
+                    and selected_piece.file < white_rook.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_queen in white_queens:
+            if selected_piece == white_queen:
+                continue
+            if abs(white_queen.rank - move_rank) == abs(
+                white_queen.file - move_file
+            ) and (
+                (white_queen.rank > move_rank and white_queen.file < move_file)
+                and (
+                    selected_piece.rank > white_queen.rank
+                    and selected_piece.file < white_queen.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        if abs(white_king.rank - move_rank) == abs(white_king.file - move_file) and (
+            (white_king.rank > move_rank and white_king.file < move_file)
             and (
-                selected_piece.rank > white_pawn.rank
-                and selected_piece.file < white_pawn.file
+                selected_piece.rank > white_king.rank
+                and selected_piece.file < white_king.file
             )
         ):
             is_moving_blocked = True
-            break
-    for white_knight in white_knights:
-        if abs(white_knight.rank - move_rank) == abs(
-            white_knight.file - move_file
-        ) and (
-            (white_knight.rank > move_rank and white_knight.file < move_file)
+    else:
+        for black_pawn in black_pawns:
+            if abs(black_pawn.rank - move_rank) == abs(
+                black_pawn.file - move_file
+            ) and (
+                (black_pawn.rank > move_rank and black_pawn.file < move_file)
+                and (
+                    selected_piece.rank > black_pawn.rank
+                    and selected_piece.file < black_pawn.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_knight in black_knights:
+            if abs(black_knight.rank - move_rank) == abs(
+                black_knight.file - move_file
+            ) and (
+                (black_knight.rank > move_rank and black_knight.file < move_file)
+                and (
+                    selected_piece.rank > black_knight.rank
+                    and selected_piece.file < black_knight.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_bishop in black_bishops:
+            if selected_piece == black_bishop:
+                continue
+            if abs(black_bishop.rank - move_rank) == abs(
+                black_bishop.file - move_file
+            ) and (
+                (black_bishop.rank > move_rank and black_bishop.file < move_file)
+                and (
+                    selected_piece.rank > black_bishop.rank
+                    and selected_piece.file < black_bishop.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_rook in black_rooks:
+            if abs(black_rook.rank - move_rank) == abs(
+                black_rook.file - move_file
+            ) and (
+                (black_rook.rank > move_rank and black_rook.file < move_file)
+                and (
+                    selected_piece.rank > black_rook.rank
+                    and selected_piece.file < black_rook.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_queen in black_queens:
+            if selected_piece == black_queen:
+                continue
+            if abs(black_queen.rank - move_rank) == abs(
+                black_queen.file - move_file
+            ) and (
+                (black_queen.rank > move_rank and black_queen.file < move_file)
+                and (
+                    selected_piece.rank > black_queen.rank
+                    and selected_piece.file < black_queen.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        if abs(black_king.rank - move_rank) == abs(black_king.file - move_file) and (
+            (black_king.rank > move_rank and black_king.file < move_file)
             and (
-                selected_piece.rank > white_knight.rank
-                and selected_piece.file < white_knight.file
+                selected_piece.rank > black_king.rank
+                and selected_piece.file < black_king.file
             )
         ):
             is_moving_blocked = True
-            break
-    for white_bishop in white_bishops:
-        if selected_piece == white_bishop:
-            continue
-        if abs(white_bishop.rank - move_rank) == abs(
-            white_bishop.file - move_file
-        ) and (
-            (white_bishop.rank > move_rank and white_bishop.file < move_file)
-            and (
-                selected_piece.rank > white_bishop.rank
-                and selected_piece.file < white_bishop.file
-            )
-        ):
-            is_moving_blocked = True
-            break
-    for white_rook in white_rooks:
-        if abs(white_rook.rank - move_rank) == abs(white_rook.file - move_file) and (
-            (white_rook.rank > move_rank and white_rook.file < move_file)
-            and (
-                selected_piece.rank > white_rook.rank
-                and selected_piece.file < white_rook.file
-            )
-        ):
-            is_moving_blocked = True
-            break
-    for white_queen in white_queens:
-        if selected_piece == white_queen:
-            continue
-        if abs(white_queen.rank - move_rank) == abs(white_queen.file - move_file) and (
-            (white_queen.rank > move_rank and white_queen.file < move_file)
-            and (
-                selected_piece.rank > white_queen.rank
-                and selected_piece.file < white_queen.file
-            )
-        ):
-            is_moving_blocked = True
-            break
-    if abs(white_king.rank - move_rank) == abs(white_king.file - move_file) and (
-        (white_king.rank > move_rank and white_king.file < move_file)
-        and (
-            selected_piece.rank > white_king.rank
-            and selected_piece.file < white_king.file
-        )
-    ):
-        is_moving_blocked = True
     return is_moving_blocked
 
 
@@ -865,76 +1332,164 @@ def check_upper_right(
     white_rooks: WhiteRooks,
     white_queens: WhiteQueens,
     white_king: King,
+    black_pawns: BlackPawns,
+    black_knights: BlackKnights,
+    black_bishops: BlackBishops,
+    black_rooks: BlackRooks,
+    black_queens: BlackQueens,
+    black_king: King,
+    is_playing_white: bool,
     move_file: int,
     move_rank: int,
 ):
-    for white_pawn in white_pawns:
-        if abs(white_pawn.rank - move_rank) == abs(white_pawn.file - move_file) and (
-            (white_pawn.rank < move_rank and white_pawn.file < move_file)
+    if is_playing_white:
+        for white_pawn in white_pawns:
+            if abs(white_pawn.rank - move_rank) == abs(
+                white_pawn.file - move_file
+            ) and (
+                (white_pawn.rank < move_rank and white_pawn.file < move_file)
+                and (
+                    selected_piece.rank < white_pawn.rank
+                    and selected_piece.file < white_pawn.file
+                )
+            ):
+                print(white_pawn.file, white_pawn.rank)
+                is_moving_blocked = True
+                # break
+        for white_knight in white_knights:
+            if abs(white_knight.rank - move_rank) == abs(
+                white_knight.file - move_file
+            ) and (
+                (white_knight.rank < move_rank and white_knight.file < move_file)
+                and (
+                    selected_piece.rank < white_knight.rank
+                    and selected_piece.file < white_knight.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_bishop in white_bishops:
+            if selected_piece == white_bishop:
+                continue
+            if abs(white_bishop.rank - move_rank) == abs(
+                white_bishop.file - move_file
+            ) and (
+                (white_bishop.rank < move_rank and white_bishop.file < move_file)
+                and (
+                    selected_piece.rank < white_bishop.rank
+                    and selected_piece.file < white_bishop.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_rook in white_rooks:
+            if abs(white_rook.rank - move_rank) == abs(
+                white_rook.file - move_file
+            ) and (
+                (white_rook.rank < move_rank and white_rook.file < move_file)
+                and (
+                    selected_piece.rank < white_rook.rank
+                    and selected_piece.file < white_rook.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for white_queen in white_queens:
+            if selected_piece == white_queen:
+                continue
+            if abs(white_queen.rank - move_rank) == abs(
+                white_queen.file - move_file
+            ) and (
+                (white_queen.rank < move_rank and white_queen.file < move_file)
+                and (
+                    selected_piece.rank < white_queen.rank
+                    and selected_piece.file < white_queen.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        if abs(white_king.rank - move_rank) == abs(white_king.file - move_file) and (
+            (white_king.rank < move_rank and white_king.file < move_file)
             and (
-                selected_piece.rank < white_pawn.rank
-                and selected_piece.file < white_pawn.file
+                selected_piece.rank < white_king.rank
+                and selected_piece.file < white_king.file
             )
         ):
-            print(white_pawn.file, white_pawn.rank)
             is_moving_blocked = True
-            # break
-    for white_knight in white_knights:
-        if abs(white_knight.rank - move_rank) == abs(
-            white_knight.file - move_file
-        ) and (
-            (white_knight.rank < move_rank and white_knight.file < move_file)
+    else:
+        for black_pawn in black_pawns:
+            if abs(black_pawn.rank - move_rank) == abs(
+                black_pawn.file - move_file
+            ) and (
+                (black_pawn.rank < move_rank and black_pawn.file < move_file)
+                and (
+                    selected_piece.rank < black_pawn.rank
+                    and selected_piece.file < black_pawn.file
+                )
+            ):
+                print(black_pawn.file, black_pawn.rank)
+                is_moving_blocked = True
+                # break
+        for black_knight in black_knights:
+            if abs(black_knight.rank - move_rank) == abs(
+                black_knight.file - move_file
+            ) and (
+                (black_knight.rank < move_rank and black_knight.file < move_file)
+                and (
+                    selected_piece.rank < black_knight.rank
+                    and selected_piece.file < black_knight.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_bishop in black_bishops:
+            if selected_piece == black_bishop:
+                continue
+            if abs(black_bishop.rank - move_rank) == abs(
+                black_bishop.file - move_file
+            ) and (
+                (black_bishop.rank < move_rank and black_bishop.file < move_file)
+                and (
+                    selected_piece.rank < black_bishop.rank
+                    and selected_piece.file < black_bishop.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_rook in black_rooks:
+            if abs(black_rook.rank - move_rank) == abs(
+                black_rook.file - move_file
+            ) and (
+                (black_rook.rank < move_rank and black_rook.file < move_file)
+                and (
+                    selected_piece.rank < black_rook.rank
+                    and selected_piece.file < black_rook.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        for black_queen in black_queens:
+            if selected_piece == black_queen:
+                continue
+            if abs(black_queen.rank - move_rank) == abs(
+                black_queen.file - move_file
+            ) and (
+                (black_queen.rank < move_rank and black_queen.file < move_file)
+                and (
+                    selected_piece.rank < black_queen.rank
+                    and selected_piece.file < black_queen.file
+                )
+            ):
+                is_moving_blocked = True
+                break
+        if abs(black_king.rank - move_rank) == abs(black_king.file - move_file) and (
+            (black_king.rank < move_rank and black_king.file < move_file)
             and (
-                selected_piece.rank < white_knight.rank
-                and selected_piece.file < white_knight.file
+                selected_piece.rank < black_king.rank
+                and selected_piece.file < black_king.file
             )
         ):
             is_moving_blocked = True
-            break
-    for white_bishop in white_bishops:
-        if selected_piece == white_bishop:
-            continue
-        if abs(white_bishop.rank - move_rank) == abs(
-            white_bishop.file - move_file
-        ) and (
-            (white_bishop.rank < move_rank and white_bishop.file < move_file)
-            and (
-                selected_piece.rank < white_bishop.rank
-                and selected_piece.file < white_bishop.file
-            )
-        ):
-            is_moving_blocked = True
-            break
-    for white_rook in white_rooks:
-        if abs(white_rook.rank - move_rank) == abs(white_rook.file - move_file) and (
-            (white_rook.rank < move_rank and white_rook.file < move_file)
-            and (
-                selected_piece.rank < white_rook.rank
-                and selected_piece.file < white_rook.file
-            )
-        ):
-            is_moving_blocked = True
-            break
-    for white_queen in white_queens:
-        if selected_piece == white_queen:
-            continue
-        if abs(white_queen.rank - move_rank) == abs(white_queen.file - move_file) and (
-            (white_queen.rank < move_rank and white_queen.file < move_file)
-            and (
-                selected_piece.rank < white_queen.rank
-                and selected_piece.file < white_queen.file
-            )
-        ):
-            is_moving_blocked = True
-            break
-    if abs(white_king.rank - move_rank) == abs(white_king.file - move_file) and (
-        (white_king.rank < move_rank and white_king.file < move_file)
-        and (
-            selected_piece.rank < white_king.rank
-            and selected_piece.file < white_king.file
-        )
-    ):
-        is_moving_blocked = True
     return is_moving_blocked
 
 
@@ -2338,6 +2893,13 @@ def main():
                                     white_rooks,
                                     white_queens,
                                     white_king,
+                                    black_pawns,
+                                    black_knights,
+                                    black_bishops,
+                                    black_rooks,
+                                    black_queens,
+                                    black_king,
+                                    is_playing_white,
                                     move_file,
                                     move_rank,
                                 )
@@ -2354,6 +2916,13 @@ def main():
                                     white_rooks,
                                     white_queens,
                                     white_king,
+                                    black_pawns,
+                                    black_knights,
+                                    black_bishops,
+                                    black_rooks,
+                                    black_queens,
+                                    black_king,
+                                    is_playing_white,
                                     move_file,
                                     move_rank,
                                 )
@@ -2370,6 +2939,13 @@ def main():
                                     white_rooks,
                                     white_queens,
                                     white_king,
+                                    black_pawns,
+                                    black_knights,
+                                    black_bishops,
+                                    black_rooks,
+                                    black_queens,
+                                    black_king,
+                                    is_playing_white,
                                     move_file,
                                     move_rank,
                                 )
@@ -2383,6 +2959,13 @@ def main():
                                     white_rooks,
                                     white_queens,
                                     white_king,
+                                    black_pawns,
+                                    black_knights,
+                                    black_bishops,
+                                    black_rooks,
+                                    black_queens,
+                                    black_king,
+                                    is_playing_white,
                                     move_file,
                                     move_rank,
                                 )
@@ -2398,6 +2981,13 @@ def main():
                                     white_rooks,
                                     white_queens,
                                     white_king,
+                                    black_pawns,
+                                    black_knights,
+                                    black_bishops,
+                                    black_rooks,
+                                    black_queens,
+                                    black_king,
+                                    is_playing_white,
                                     move_file,
                                     move_rank,
                                 )
@@ -2412,6 +3002,13 @@ def main():
                                     white_rooks,
                                     white_queens,
                                     white_king,
+                                    black_pawns,
+                                    black_knights,
+                                    black_bishops,
+                                    black_rooks,
+                                    black_queens,
+                                    black_king,
+                                    is_playing_white,
                                     move_file,
                                     move_rank,
                                 )
