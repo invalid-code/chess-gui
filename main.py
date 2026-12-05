@@ -1251,7 +1251,6 @@ def check_moving_occupied(
 
 
 def check_is_taking(
-    has_en_passant: bool,
     black_pawns: BlackPawns,
     black_knights: BlackKnights,
     black_bishops: BlackBishops,
@@ -1265,91 +1264,77 @@ def check_is_taking(
     is_playing_white: bool,
     move_file: int,
     move_rank: int,
-) -> tuple[bool, bool, TakeablePiece | None, TakeablePieceGroup | None]:
+) -> tuple[bool, TakeablePiece | None, TakeablePieceGroup | None]:
     is_taking = False
     taken_piece: TakeablePiece | None = None
     taken_piece_group: TakeablePieceGroup | None = None
     if is_playing_white:
         for black_pawn in black_pawns:
-            if black_pawn.file == move_file and (
-                black_pawn.rank == move_rank
-                or black_pawn.is_en_passant
-                and black_pawn.rank + 1 == move_rank
-            ):
+            if black_pawn.file == move_file:
                 if black_pawn.rank == move_rank:
+                    black_pawn.is_en_passant = False
                     taken_piece = black_pawn
                     taken_piece_group = black_pawns
                     is_taking = True
-                    has_en_passant = False
                 elif black_pawn.is_en_passant and black_pawn.rank + 1 == move_rank:
                     taken_piece = black_pawn
                     taken_piece_group = black_pawns
                     is_taking = True
-                    has_en_passant = True
         for black_knight in black_knights:
             if black_knight.file == move_file and black_knight.rank == move_rank:
                 taken_piece = black_knight
                 taken_piece_group = black_knights
                 is_taking = True
-                has_en_passant = False
         for black_bishop in black_bishops:
             if black_bishop.file == move_file and black_bishop.rank == move_rank:
                 taken_piece = black_bishop
                 taken_piece_group = black_bishops
                 is_taking = True
-                has_en_passant = False
         for black_rook in black_rooks:
             if black_rook.file == move_file and black_rook.rank == move_rank:
                 taken_piece = black_rook
                 taken_piece_group = black_rooks
                 is_taking = True
-                has_en_passant = False
         for black_queen in black_queens:
             if black_queen.file == move_file and black_queen.rank == move_rank:
                 taken_piece = black_queen
                 taken_piece_group = black_queens
                 is_taking = True
-                has_en_passant = False
     else:
         for white_pawn in white_pawns:
             if white_pawn.file == move_file:
                 if white_pawn.rank == move_rank:
+                    white_pawn.is_en_passant = False
                     taken_piece = white_pawn
                     taken_piece_group = white_pawns
                     is_taking = True
-                    has_en_passant = False
                 elif white_pawn.is_en_passant and white_pawn.rank + 1 == move_rank:
                     taken_piece = white_pawn
                     taken_piece_group = white_pawns
                     is_taking = True
-                    has_en_passant = True
 
         for white_knight in white_knights:
             if white_knight.file == move_file and white_knight.rank == move_rank:
                 taken_piece = white_knight
                 taken_piece_group = white_knights
                 is_taking = True
-                has_en_passant = False
         for white_bishop in white_bishops:
             if white_bishop.file == move_file and white_bishop.rank == move_rank:
                 taken_piece = white_bishop
                 taken_piece_group = white_bishops
                 is_taking = True
-                has_en_passant = False
         for white_rook in white_rooks:
             if white_rook.file == move_file and white_rook.rank == move_rank:
                 taken_piece = white_rook
                 taken_piece_group = white_rooks
                 is_taking = True
-                has_en_passant = False
         for white_queen in white_queens:
             if white_queen.file == move_file and white_queen.rank == move_rank:
                 taken_piece = white_queen
                 taken_piece_group = white_queens
                 is_taking = True
-                has_en_passant = False
 
-    return is_taking, has_en_passant, taken_piece, taken_piece_group
+    return is_taking, taken_piece, taken_piece_group
 
 
 def check_take_checking_piece(
@@ -1984,7 +1969,6 @@ def allowed_king_moves(
 
 
 def check_horizontal_pin(
-    is_pinned: bool,
     selected_piece: Piece,
     black_pawns: BlackPawns,
     black_knights: BlackKnights,
@@ -2007,7 +1991,6 @@ def check_horizontal_pin(
                 and abs(black_pawn.file - black_king.file) < selected_piece.file
             ):
                 black_pawn.is_pinned = True
-                is_pinned = True
             else:
                 black_pawn.is_pinned = False
         for black_knight in black_knights:
@@ -2016,7 +1999,6 @@ def check_horizontal_pin(
                 and abs(black_knight.file - black_king.file) < selected_piece.file
             ):
                 black_knight.is_pinned = True
-                is_pinned = True
             else:
                 black_knight.is_pinned = False
         for black_bishop in black_bishops:
@@ -2025,7 +2007,6 @@ def check_horizontal_pin(
                 and abs(black_bishop.file - black_king.file) < selected_piece.file
             ):
                 black_bishop.is_pinned = True
-                is_pinned = True
             else:
                 black_bishop.is_pinned = False
         for black_rook in black_rooks:
@@ -2034,7 +2015,6 @@ def check_horizontal_pin(
                 and abs(black_rook.file - black_king.file) < selected_piece.file
             ):
                 black_rook.is_pinned = True
-                is_pinned = True
             else:
                 black_rook.is_pinned = False
         for black_queen in black_queens:
@@ -2043,7 +2023,6 @@ def check_horizontal_pin(
                 and abs(black_queen.file - black_king.file) < selected_piece.file
             ):
                 black_queen.is_pinned = True
-                is_pinned = True
             else:
                 black_queen.is_pinned = False
     else:
@@ -2053,7 +2032,6 @@ def check_horizontal_pin(
                 and abs(white_pawn.file - white_king.file) < selected_piece.file
             ):
                 white_pawn.is_pinned = True
-                is_pinned = True
             else:
                 white_pawn.is_pinned = False
         for white_knight in white_knights:
@@ -2062,7 +2040,6 @@ def check_horizontal_pin(
                 and abs(white_knight.file - white_king.file) < selected_piece.file
             ):
                 white_knight.is_pinned = True
-                is_pinned = True
             else:
                 white_knight.is_pinned = False
         for white_bishop in white_bishops:
@@ -2071,7 +2048,6 @@ def check_horizontal_pin(
                 and abs(white_bishop.file - white_king.file) < selected_piece.file
             ):
                 white_bishop.is_pinned = True
-                is_pinned = True
             else:
                 white_bishop.is_pinned = False
         for white_rook in white_rooks:
@@ -2080,7 +2056,6 @@ def check_horizontal_pin(
                 and abs(white_rook.file - white_king.file) < selected_piece.file
             ):
                 white_rook.is_pinned = True
-                is_pinned = True
             else:
                 white_rook.is_pinned = False
         for white_queen in white_queens:
@@ -2089,14 +2064,11 @@ def check_horizontal_pin(
                 and abs(white_queen.file - white_king.file) < selected_piece.file
             ):
                 white_queen.is_pinned = True
-                is_pinned = True
             else:
                 white_queen.is_pinned = False
-    return is_pinned
 
 
 def check_vertical_pin(
-    is_pinned: bool,
     selected_piece: Piece,
     black_knights: BlackKnights,
     black_bishops: BlackBishops,
@@ -2117,7 +2089,6 @@ def check_vertical_pin(
                 and abs(black_knight.rank - black_king.rank) < selected_piece.rank
             ):
                 black_knight.is_pinned = True
-                is_pinned = True
             else:
                 black_knight.is_pinned = False
         for black_bishop in black_bishops:
@@ -2126,7 +2097,6 @@ def check_vertical_pin(
                 and abs(black_bishop.rank - black_king.rank) < selected_piece.rank
             ):
                 black_bishop.is_pinned = True
-                is_pinned = True
             else:
                 black_bishop.is_pinned = False
         for black_rook in black_rooks:
@@ -2135,7 +2105,6 @@ def check_vertical_pin(
                 and abs(black_king.rank - selected_piece.rank) < black_rook.rank
             ):
                 black_rook.is_pinned = True
-                is_pinned = True
             else:
                 black_rook.is_pinned = False
         for black_queen in black_queens:
@@ -2144,7 +2113,6 @@ def check_vertical_pin(
                 and abs(black_king.rank - selected_piece.rank) < black_queen.rank
             ):
                 black_queen.is_pinned = True
-                is_pinned = True
             else:
                 black_queen.is_pinned = False
     else:
@@ -2154,7 +2122,6 @@ def check_vertical_pin(
                 and abs(white_knight.rank - white_king.rank) < selected_piece.rank
             ):
                 white_knight.is_pinned = True
-                is_pinned = True
             else:
                 white_knight.is_pinned = False
         for white_bishop in white_bishops:
@@ -2163,7 +2130,6 @@ def check_vertical_pin(
                 and abs(white_bishop.rank - white_king.rank) < selected_piece.rank
             ):
                 white_bishop.is_pinned = True
-                is_pinned = True
             else:
                 white_bishop.is_pinned = False
         for white_rook in white_rooks:
@@ -2172,7 +2138,6 @@ def check_vertical_pin(
                 and abs(white_king.rank - selected_piece.rank) < white_rook.rank
             ):
                 white_rook.is_pinned = True
-                is_pinned = True
             else:
                 white_rook.is_pinned = False
         for white_queen in white_queens:
@@ -2181,14 +2146,11 @@ def check_vertical_pin(
                 and abs(white_king.rank - selected_piece.rank) < white_queen.rank
             ):
                 white_queen.is_pinned = True
-                is_pinned = True
             else:
                 white_queen.is_pinned = False
-    return is_pinned
 
 
 def check_diag_pin(
-    is_pinned: bool,
     selected_piece: Piece,
     black_pawns: BlackPawns,
     black_knights: BlackKnights,
@@ -2218,7 +2180,6 @@ def check_diag_pin(
                     < abs(black_pawn.file - selected_piece.file)
                 )
             ):
-                is_pinned = True
                 black_pawn.is_pinned = True
         for black_knight in black_knights:
             if (
@@ -2233,7 +2194,6 @@ def check_diag_pin(
                     < abs(black_knight.file - selected_piece.file)
                 )
             ):
-                is_pinned = True
                 black_knight.is_pinned = True
         for black_bishop in black_bishops:
             if (
@@ -2248,7 +2208,6 @@ def check_diag_pin(
                     < abs(black_bishop.file - selected_piece.file)
                 )
             ):
-                is_pinned = True
                 black_bishop.is_pinned = True
         for black_rook in black_rooks:
             if (
@@ -2263,7 +2222,6 @@ def check_diag_pin(
                     < abs(black_rook.file - selected_piece.file)
                 )
             ):
-                is_pinned = True
                 black_rook.is_pinned = True
         for black_queen in black_queens:
             if (
@@ -2278,7 +2236,6 @@ def check_diag_pin(
                     < abs(black_queen.file - selected_piece.file)
                 )
             ):
-                is_pinned = True
                 black_queen.is_pinned = True
     else:
         for white_pawn in white_pawns:
@@ -2294,7 +2251,6 @@ def check_diag_pin(
                     < abs(white_pawn.file - selected_piece.file)
                 )
             ):
-                is_pinned = True
                 white_pawn.is_pinned = True
         for white_knight in white_knights:
             if (
@@ -2309,7 +2265,6 @@ def check_diag_pin(
                     < abs(white_knight.file - selected_piece.file)
                 )
             ):
-                is_pinned = True
                 white_knight.is_pinned = True
         for white_bishop in white_bishops:
             if (
@@ -2324,7 +2279,6 @@ def check_diag_pin(
                     < abs(white_bishop.file - selected_piece.file)
                 )
             ):
-                is_pinned = True
                 white_bishop.is_pinned = True
         for white_rook in white_rooks:
             if (
@@ -2339,7 +2293,6 @@ def check_diag_pin(
                     < abs(white_rook.file - selected_piece.file)
                 )
             ):
-                is_pinned = True
                 white_rook.is_pinned = True
         for white_queen in white_queens:
             if (
@@ -2354,9 +2307,7 @@ def check_diag_pin(
                     < abs(white_queen.file - selected_piece.file)
                 )
             ):
-                is_pinned = True
                 white_queen.is_pinned = True
-    return is_pinned
 
 
 def main():
@@ -2383,7 +2334,6 @@ def main():
     game_running = True
     is_check = False
     is_checkmate = False
-    has_en_passant = False
     is_player_turn = True
     is_playing_white = True  # TODO need to make it 50/50 later
     while game_running:
@@ -2457,23 +2407,20 @@ def main():
                             move_file = square.file
                             move_rank = square.rank
                             break
-                    is_taking, has_en_passant, taken_piece, taken_piece_group = (
-                        check_is_taking(
-                            has_en_passant,
-                            black_pawns,
-                            black_knights,
-                            black_bishops,
-                            black_rooks,
-                            black_queens,
-                            white_pawns,
-                            white_knights,
-                            white_bishops,
-                            white_rooks,
-                            white_queens,
-                            is_playing_white,
-                            move_file,
-                            move_rank,
-                        )
+                    is_taking, taken_piece, taken_piece_group = check_is_taking(
+                        black_pawns,
+                        black_knights,
+                        black_bishops,
+                        black_rooks,
+                        black_queens,
+                        white_pawns,
+                        white_knights,
+                        white_bishops,
+                        white_rooks,
+                        white_queens,
+                        is_playing_white,
+                        move_file,
+                        move_rank,
                     )
                     if (
                         is_taking
@@ -2607,21 +2554,19 @@ def main():
                             and selected_piece.first_move
                         ):
                             if is_playing_white:
-                                for black_pawn in black_pawns:
-                                    if (
-                                        move_file == black_pawn.file + 1
-                                        or move_file == black_pawn.file - 1
-                                    ) and move_rank == black_pawn.rank:
-                                        selected_piece.is_en_passant = True
-                                        has_en_passant = True
-                            else:
                                 for white_pawn in white_pawns:
-                                    if (
-                                        move_file == white_pawn.file + 1
-                                        or move_file == white_pawn.file - 1
-                                    ) and move_rank == white_pawn.rank:
+                                    if white_pawn.rank == move_rank and (
+                                        white_pawn.file - 1 == move_file
+                                        or white_pawn.file + 1 == move_file
+                                    ):
                                         selected_piece.is_en_passant = True
-                                        has_en_passant = True
+                            else:
+                                for black_pawn in black_pawns:
+                                    if black_pawn.rank == move_rank and (
+                                        black_pawn.file - 1 == move_file
+                                        or black_pawn.file + 1 == move_file
+                                    ):
+                                        selected_piece.is_en_passant = True
                         print(
                             f"moving ({selected_piece.file}, {selected_piece.rank}) to ({move_file}, {move_rank})"
                         )
@@ -2631,10 +2576,8 @@ def main():
                         print(
                             f"piece ({selected_piece.file}, {selected_piece.rank}) tried to move to ({move_file}, {move_rank})"
                         )
-                    is_pinned = False
                     if isinstance(selected_piece, (Bishop, Queen)):
-                        is_pinned = check_diag_pin(
-                            is_pinned,
+                        check_diag_pin(
                             selected_piece,
                             black_pawns,
                             black_knights,
@@ -2655,8 +2598,7 @@ def main():
                             move_file == selected_piece.file
                             and move_file == black_king.file
                         ):
-                            is_pinned = check_vertical_pin(
-                                is_pinned,
+                            check_vertical_pin(
                                 selected_piece,
                                 black_knights,
                                 black_bishops,
@@ -2674,8 +2616,7 @@ def main():
                             move_rank == selected_piece.rank
                             and move_rank == black_king.rank
                         ):
-                            is_pinned = check_horizontal_pin(
-                                is_pinned,
+                            check_horizontal_pin(
                                 selected_piece,
                                 black_pawns,
                                 black_knights,
@@ -2708,6 +2649,7 @@ def main():
                         white_king,
                         is_playing_white,
                     )
+                    # todo need to check if there is a piece blocking when opponent is in check
 
                     if is_check and checking_piece is not None:
                         is_checkmate = True
