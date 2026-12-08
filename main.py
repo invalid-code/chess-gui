@@ -1352,79 +1352,119 @@ def check_take_checking_piece(
     white_queens: WhiteQueens,
     white_king: King,
     is_playing_white: bool,
+    in_check_allowed_moves: list[tuple[Piece, tuple[int, int]]],
     checking_piece: TakeablePiece,
 ):
     if is_playing_white:
         for black_pawn in black_pawns:
-            if black_pawn.allowed_take(checking_piece.file, checking_piece.file):
+            if black_pawn.allowed_take(checking_piece.file, checking_piece.rank):
+                in_check_allowed_moves.append(
+                    (black_pawn, (checking_piece.file, checking_piece.rank))
+                )
                 is_checkmate = False
         for black_knight in black_knights:
-            if black_knight.allowed_take(checking_piece.file, checking_piece.file):
+            if black_knight.allowed_take(checking_piece.file, checking_piece.rank):
+                in_check_allowed_moves.append(
+                    (black_knight, (checking_piece.file, checking_piece.rank))
+                )
                 is_checkmate = False
         for black_bishop in black_bishops:
-            if black_bishop.allowed_take(checking_piece.file, checking_piece.file):
+            if black_bishop.allowed_take(checking_piece.file, checking_piece.rank):
+                in_check_allowed_moves.append(
+                    (black_bishop, (checking_piece.file, checking_piece.rank))
+                )
                 is_checkmate = False
         for black_rook in black_rooks:
-            if black_rook.allowed_take(checking_piece.file, checking_piece.file):
+            if black_rook.allowed_take(checking_piece.file, checking_piece.rank):
+                in_check_allowed_moves.append(
+                    (black_rook, (checking_piece.file, checking_piece.rank))
+                )
                 is_checkmate = False
         for black_queen in black_queens:
-            if black_queen.allowed_take(checking_piece.file, checking_piece.file):
+            if black_queen.allowed_take(checking_piece.file, checking_piece.rank):
+                in_check_allowed_moves.append(
+                    (black_queen, (checking_piece.file, checking_piece.rank))
+                )
                 is_checkmate = False
         if black_king.allowed_take(checking_piece.file, checking_piece.rank):
             is_checkmate = False
             for white_pawn in white_pawns:
-                if white_pawn.allowed_take(checking_piece.file, checking_piece.file):
+                if white_pawn.allowed_take(checking_piece.file, checking_piece.rank):
                     is_checkmate = True
             for white_knight in white_knights:
-                if white_knight.allowed_take(checking_piece.file, checking_piece.file):
+                if white_knight.allowed_take(checking_piece.file, checking_piece.rank):
                     is_checkmate = True
             for white_bishop in white_bishops:
-                if white_bishop.allowed_take(checking_piece.file, checking_piece.file):
+                if white_bishop.allowed_take(checking_piece.file, checking_piece.rank):
                     is_checkmate = True
             for white_rook in white_rooks:
-                if white_rook.allowed_take(checking_piece.file, checking_piece.file):
+                if white_rook.allowed_take(checking_piece.file, checking_piece.rank):
                     is_checkmate = True
             for white_queen in white_queens:
-                if white_queen.allowed_take(checking_piece.file, checking_piece.file):
+                if white_queen.allowed_take(checking_piece.file, checking_piece.rank):
                     is_checkmate = True
-            if white_king.allowed_take(checking_piece.file, checking_piece.file):
+            if white_king.allowed_take(checking_piece.file, checking_piece.rank):
                 is_checkmate = True
+            if not is_checkmate:
+                in_check_allowed_moves.append(
+                    (black_king, (checking_piece.file, checking_piece.rank))
+                )
+
     else:
         for white_pawn in white_pawns:
-            if white_pawn.allowed_take(checking_piece.file, checking_piece.file):
+            if white_pawn.allowed_take(checking_piece.file, checking_piece.rank):
+                in_check_allowed_moves.append(
+                    (white_pawn, (checking_piece.file, checking_piece.rank))
+                )
                 is_checkmate = False
         for white_knight in white_knights:
-            if white_knight.allowed_take(checking_piece.file, checking_piece.file):
+            if white_knight.allowed_take(checking_piece.file, checking_piece.rank):
+                in_check_allowed_moves.append(
+                    (white_knight, (checking_piece.file, checking_piece.rank))
+                )
                 is_checkmate = False
         for white_bishop in white_bishops:
-            if white_bishop.allowed_take(checking_piece.file, checking_piece.file):
+            if white_bishop.allowed_take(checking_piece.file, checking_piece.rank):
+                in_check_allowed_moves.append(
+                    (white_bishop, (checking_piece.file, checking_piece.rank))
+                )
                 is_checkmate = False
         for white_rook in white_rooks:
-            if white_rook.allowed_take(checking_piece.file, checking_piece.file):
+            if white_rook.allowed_take(checking_piece.file, checking_piece.rank):
+                in_check_allowed_moves.append(
+                    (white_rook, (checking_piece.file, checking_piece.rank))
+                )
                 is_checkmate = False
         for white_queen in white_queens:
-            if white_queen.allowed_take(checking_piece.file, checking_piece.file):
+            if white_queen.allowed_take(checking_piece.file, checking_piece.rank):
+                in_check_allowed_moves.append(
+                    (white_queen, (checking_piece.file, checking_piece.rank))
+                )
                 is_checkmate = False
-        if white_king.allowed_take(checking_piece.file, checking_piece.file):
+        if white_king.allowed_take(checking_piece.file, checking_piece.rank):
             is_checkmate = False
             for black_pawn in black_pawns:
-                if black_pawn.allowed_take(checking_piece.file, checking_piece.file):
+                if black_pawn.allowed_take(checking_piece.file, checking_piece.rank):
                     is_checkmate = True
             for black_knight in black_knights:
-                if black_knight.allowed_take(checking_piece.file, checking_piece.file):
+                if black_knight.allowed_take(checking_piece.file, checking_piece.rank):
                     is_checkmate = True
             for black_bishop in black_bishops:
-                if black_bishop.allowed_take(checking_piece.file, checking_piece.file):
+                if black_bishop.allowed_take(checking_piece.file, checking_piece.rank):
                     is_checkmate = True
             for black_rook in black_rooks:
-                if black_rook.allowed_take(checking_piece.file, checking_piece.file):
+                if black_rook.allowed_take(checking_piece.file, checking_piece.rank):
                     is_checkmate = True
             for black_queen in black_queens:
-                if black_queen.allowed_take(checking_piece.file, checking_piece.file):
+                if black_queen.allowed_take(checking_piece.file, checking_piece.rank):
                     is_checkmate = True
-            if black_king.allowed_take(checking_piece.file, checking_piece.file):
+            if black_king.allowed_take(checking_piece.file, checking_piece.rank):
                 is_checkmate = True
-    return is_checkmate
+            if not is_checkmate:
+                in_check_allowed_moves.append(
+                    (white_king, (checking_piece.file, checking_piece.rank))
+                )
+    return is_checkmate, in_check_allowed_moves
 
 
 def check_diagonal_piece_blocking(
@@ -1441,8 +1481,9 @@ def check_diagonal_piece_blocking(
     white_queens: WhiteQueens,
     white_king: King,
     is_playing_white: bool,
+    in_check_allowed_moves: list[tuple[Piece, tuple[int, int]]],
     checking_piece: Piece,
-) -> bool:
+):
     is_checkmate = True
     for possible_file_i, possible_file in enumerate(
         range(
@@ -1456,53 +1497,101 @@ def check_diagonal_piece_blocking(
                     possible_file, black_king.rank + possible_file_i
                 ):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (white_king, (possible_file, black_king.rank + possible_file_i))
+                    )
             for black_knight in black_knights:
                 if black_knight.allowed_move(
                     possible_file, black_king.rank + possible_file_i
                 ):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (
+                            black_knight,
+                            (possible_file, black_king.rank + possible_file_i),
+                        )
+                    )
             for black_bishop in black_bishops:
                 if black_bishop.allowed_move(
                     possible_file, black_king.rank + possible_file_i
                 ):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (
+                            black_bishop,
+                            (possible_file, black_king.rank + possible_file_i),
+                        )
+                    )
             for black_rook in black_rooks:
                 if black_rook.allowed_move(
                     possible_file, black_king.rank + possible_file_i
                 ):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (black_rook, (possible_file, black_king.rank + possible_file_i))
+                    )
             for black_queen in black_queens:
                 if black_queen.allowed_move(
                     possible_file, black_king.rank + possible_file_i
                 ):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (
+                            black_queen,
+                            (possible_file, black_king.rank + possible_file_i),
+                        )
+                    )
         else:
             for white_pawn in white_pawns:
                 if white_pawn.allowed_move(
                     possible_file, white_king.rank + possible_file_i
                 ):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (white_pawn, (possible_file, white_king.rank + possible_file_i))
+                    )
             for white_knight in white_knights:
                 if white_knight.allowed_move(
                     possible_file, white_king.rank + possible_file_i
                 ):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (
+                            white_knight,
+                            (possible_file, white_king.rank + possible_file_i),
+                        )
+                    )
             for white_bishop in white_bishops:
                 if white_bishop.allowed_move(
                     possible_file, white_king.rank + possible_file_i
                 ):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (
+                            white_bishop,
+                            (possible_file, white_king.rank + possible_file_i),
+                        )
+                    )
             for white_rook in white_rooks:
                 if white_rook.allowed_move(
                     possible_file, white_king.rank + possible_file_i
                 ):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (white_rook, (possible_file, white_king.rank + possible_file_i))
+                    )
             for white_queen in white_queens:
                 if white_queen.allowed_move(
                     possible_file, white_king.rank + possible_file_i
                 ):
                     is_checkmate = False
-    return is_checkmate
+                    in_check_allowed_moves.append(
+                        (
+                            white_queen,
+                            (possible_file, white_king.rank + possible_file_i),
+                        )
+                    )
+    return is_checkmate, in_check_allowed_moves
 
 
 def check_horizontal_piece_blocking(
@@ -1519,8 +1608,9 @@ def check_horizontal_piece_blocking(
     white_queens: WhiteQueens,
     white_king: King,
     is_playing_white: bool,
+    in_check_allowed_moves: list[tuple[Piece, tuple[int, int]]],
     checking_piece: Piece,
-) -> bool:
+):
     is_checkmate = True
     for possible_file in range(
         min(checking_piece.file, black_king.file),
@@ -1530,35 +1620,65 @@ def check_horizontal_piece_blocking(
             for black_pawn in black_pawns:
                 if black_pawn.allowed_move(possible_file, black_king.rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (black_pawn, (possible_file, black_king.rank))
+                    )
             for black_knight in black_knights:
                 if black_knight.allowed_move(possible_file, black_king.rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (black_knight, (possible_file, black_king.rank))
+                    )
             for black_bishop in black_bishops:
                 if black_bishop.allowed_move(possible_file, black_king.rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (black_bishop, (possible_file, black_king.rank))
+                    )
             for black_rook in black_rooks:
                 if black_rook.allowed_move(possible_file, black_king.rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (black_rook, (possible_file, black_king.rank))
+                    )
             for black_queen in black_queens:
                 if black_queen.allowed_move(possible_file, black_king.rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (black_queen, (possible_file, black_king.rank))
+                    )
         else:
             for white_pawn in white_pawns:
                 if white_pawn.allowed_move(possible_file, white_king.rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (white_pawn, (possible_file, white_king.rank))
+                    )
             for white_knight in white_knights:
                 if white_knight.allowed_move(possible_file, white_king.rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (white_knight, (possible_file, white_king.rank))
+                    )
             for white_bishop in white_bishops:
                 if white_bishop.allowed_move(possible_file, white_king.rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (white_bishop, (possible_file, white_king.rank))
+                    )
             for white_rook in white_rooks:
                 if white_rook.allowed_move(possible_file, white_king.rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (white_rook, (possible_file, white_king.rank))
+                    )
             for white_queen in white_queens:
                 if white_queen.allowed_move(possible_file, white_king.rank):
                     is_checkmate = False
-    return is_checkmate
+                    in_check_allowed_moves.append(
+                        (white_queen, (possible_file, white_king.rank))
+                    )
+    return is_checkmate, in_check_allowed_moves
 
 
 def check_vertical_piece_blocking(
@@ -1575,8 +1695,9 @@ def check_vertical_piece_blocking(
     white_queens: WhiteQueens,
     white_king: King,
     is_playing_white: bool,
+    in_check_allowed_moves: list[tuple[Piece, tuple[int, int]]],
     checking_piece: Piece,
-) -> bool:
+):
     is_checkmate = True
     for possible_rank in range(
         min(checking_piece.rank, black_king.rank),
@@ -1586,35 +1707,65 @@ def check_vertical_piece_blocking(
             for black_pawn in black_pawns:
                 if black_pawn.allowed_move(black_king.file, possible_rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (black_pawn, (black_king.file, possible_rank))
+                    )
             for black_knight in black_knights:
                 if black_knight.allowed_move(black_king.file, possible_rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (black_knight, (black_king.file, possible_rank))
+                    )
             for black_bishop in black_bishops:
                 if black_bishop.allowed_move(black_king.file, possible_rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (black_bishop, (black_king.file, possible_rank))
+                    )
             for black_rook in black_rooks:
                 if black_rook.allowed_move(black_king.file, possible_rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (black_rook, (black_king.file, possible_rank))
+                    )
             for black_queen in black_queens:
                 if black_queen.allowed_move(black_king.file, possible_rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (black_queen, (black_king.file, possible_rank))
+                    )
         else:
             for white_pawn in white_pawns:
                 if white_pawn.allowed_move(white_king.file, possible_rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (white_pawn, (white_king.file, possible_rank))
+                    )
             for white_knight in white_knights:
                 if white_knight.allowed_move(white_king.file, possible_rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (white_knight, (white_king.file, possible_rank))
+                    )
             for white_bishop in white_bishops:
                 if white_bishop.allowed_move(white_king.file, possible_rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (white_bishop, (white_king.file, possible_rank))
+                    )
             for white_rook in white_rooks:
                 if white_rook.allowed_move(white_king.file, possible_rank):
                     is_checkmate = False
+                    in_check_allowed_moves.append(
+                        (white_rook, (white_king.file, possible_rank))
+                    )
             for white_queen in white_queens:
                 if white_queen.allowed_move(white_king.file, possible_rank):
                     is_checkmate = False
-    return is_checkmate
+                    in_check_allowed_moves.append(
+                        (white_queen, (white_king.file, possible_rank))
+                    )
+    return is_checkmate, in_check_allowed_moves
 
 
 def capturable_king_moves(
@@ -1631,48 +1782,66 @@ def capturable_king_moves(
     black_queens: BlackQueens,
     black_king: King,
     is_playing_white: bool,
+    in_check_allowed_moves: list[tuple[Piece, tuple[int, int]]],
     king_moves: list[tuple[int, int]],
     king_moves_shadow: list[tuple[int, int]],
 ):
     for king_move_file, king_move_rank in king_moves:
+        allowed_move = True
         if is_playing_white:
             for white_pawn in white_pawns:
                 if white_pawn.allowed_take(king_move_file, king_move_rank):
                     king_moves_shadow.remove((king_move_file, king_move_rank))
+                    allowed_move = False
             for white_knight in white_knights:
                 if white_knight.allowed_take(king_move_file, king_move_rank):
                     king_moves_shadow.remove((king_move_file, king_move_rank))
+                    allowed_move = False
             for white_bishop in white_bishops:
                 if white_bishop.allowed_take(king_move_file, king_move_rank):
                     king_moves_shadow.remove((king_move_file, king_move_rank))
+                    allowed_move = False
             for white_rook in white_rooks:
                 if white_rook.allowed_take(king_move_file, king_move_rank):
                     king_moves_shadow.remove((king_move_file, king_move_rank))
+                    allowed_move = False
             for white_queen in white_queens:
                 if white_queen.allowed_take(king_move_file, king_move_rank):
                     king_moves_shadow.remove((king_move_file, king_move_rank))
+                    allowed_move = False
             if white_king.allowed_take(king_move_file, king_move_rank):
                 king_moves_shadow.remove((king_move_file, king_move_rank))
+                allowed_move = False
         else:
             for black_pawn in black_pawns:
                 if black_pawn.allowed_take(king_move_file, king_move_rank):
                     king_moves_shadow.remove((king_move_file, king_move_rank))
+                    allowed_move = False
             for black_knight in black_knights:
                 if black_knight.allowed_take(king_move_file, king_move_rank):
                     king_moves_shadow.remove((king_move_file, king_move_rank))
+                    allowed_move = False
             for black_bishop in black_bishops:
                 if black_bishop.allowed_take(king_move_file, king_move_rank):
                     king_moves_shadow.remove((king_move_file, king_move_rank))
+                    allowed_move = False
             for black_rook in black_rooks:
                 if black_rook.allowed_take(king_move_file, king_move_rank):
                     king_moves_shadow.remove((king_move_file, king_move_rank))
+                    allowed_move = False
             for black_queen in black_queens:
                 if black_queen.allowed_take(king_move_file, king_move_rank):
                     king_moves_shadow.remove((king_move_file, king_move_rank))
+                    allowed_move = False
             if black_king.allowed_take(king_move_file, king_move_rank):
                 king_moves_shadow.remove((king_move_file, king_move_rank))
+                allowed_move = False
+        if allowed_move:
+            in_check_allowed_moves.append(
+                (white_king, (king_move_file, king_move_rank))
+            )
 
-    return king_moves_shadow
+    return king_moves_shadow, in_check_allowed_moves
 
 
 def allowed_king_moves(
@@ -2336,9 +2505,10 @@ def main():
     is_checkmate = False
     is_player_turn = True
     is_playing_white = True  # TODO need to make it 50/50 later
+    in_check_allowed_moves: list[tuple[Piece, tuple[int, int]]] = []
     while game_running:
         for event in pg.event.get():
-            if event.type == pg.MOUSEBUTTONDOWN:
+            if event.type == pg.MOUSEBUTTONDOWN and not is_checkmate:
                 if selected_piece:
                     if is_player_turn:
                         if is_playing_white:
@@ -2395,7 +2565,9 @@ def main():
                                 selected_piece = None
                                 continue
                     if (
-                        isinstance(selected_piece, (Pawn, Knight, Bishop, Rook, Queen))
+                        isinstance(
+                            selected_piece, (Pawn, Knight, Bishop, Rook, Queen)
+                        )
                         and selected_piece.is_pinned
                     ):
                         selected_piece = None
@@ -2407,6 +2579,33 @@ def main():
                             move_file = square.file
                             move_rank = square.rank
                             break
+
+                    if selected_piece not in [
+                        in_check_allowed_move[0]
+                        for in_check_allowed_move in in_check_allowed_moves
+                    ] or (move_file, move_rank) not in [
+                        in_check_allowed_move[1]
+                        for in_check_allowed_move in in_check_allowed_moves
+                    ]:
+                        selected_piece = None
+                        continue
+                    else:
+                        not_allowed_move = False
+                        for (
+                            saving_piece,
+                            in_check_allowed_move,
+                        ) in in_check_allowed_moves:
+                            if (
+                                selected_piece == saving_piece
+                                and (move_file, move_rank) != in_check_allowed_move
+                            ):
+                                selected_piece = None
+                                not_allowed_move = True
+                                break
+                        if not_allowed_move:
+                            continue
+                    assert selected_piece is not None
+
                     is_taking, taken_piece, taken_piece_group = check_is_taking(
                         black_pawns,
                         black_knights,
@@ -2653,76 +2852,91 @@ def main():
 
                     if is_check and checking_piece is not None:
                         is_checkmate = True
-                        print("opponent is in check")
+                        if is_player_turn:
+                            print("you're in check")
+                        else:
+                            print("opponent is in check")
 
-                        is_checkmate = check_take_checking_piece(
-                            is_checkmate,
-                            black_pawns,
-                            black_knights,
-                            black_bishops,
-                            black_rooks,
-                            black_queens,
-                            black_king,
-                            white_pawns,
-                            white_knights,
-                            white_bishops,
-                            white_rooks,
-                            white_queens,
-                            white_king,
-                            is_playing_white,
-                            checking_piece,
+                        is_checkmate, in_check_allowed_moves = (
+                            check_take_checking_piece(
+                                is_checkmate,
+                                black_pawns,
+                                black_knights,
+                                black_bishops,
+                                black_rooks,
+                                black_queens,
+                                black_king,
+                                white_pawns,
+                                white_knights,
+                                white_bishops,
+                                white_rooks,
+                                white_queens,
+                                white_king,
+                                is_playing_white,
+                                in_check_allowed_moves,
+                                checking_piece,
+                            )
                         )
 
                         if checking_piece.file == black_king.file:
-                            is_checkmate = check_vertical_piece_blocking(
-                                black_pawns,
-                                black_knights,
-                                black_bishops,
-                                black_rooks,
-                                black_queens,
-                                black_king,
-                                white_pawns,
-                                white_knights,
-                                white_bishops,
-                                white_rooks,
-                                white_queens,
-                                white_king,
-                                is_playing_white,
-                                checking_piece,
+                            is_checkmate, in_check_allowed_moves = (
+                                check_vertical_piece_blocking(
+                                    black_pawns,
+                                    black_knights,
+                                    black_bishops,
+                                    black_rooks,
+                                    black_queens,
+                                    black_king,
+                                    white_pawns,
+                                    white_knights,
+                                    white_bishops,
+                                    white_rooks,
+                                    white_queens,
+                                    white_king,
+                                    is_playing_white,
+                                    in_check_allowed_moves,
+                                    checking_piece,
+                                )
                             )
                         elif checking_piece.rank == black_king.rank:
-                            is_checkmate = check_horizontal_piece_blocking(
-                                black_pawns,
-                                black_knights,
-                                black_bishops,
-                                black_rooks,
-                                black_queens,
-                                black_king,
-                                white_pawns,
-                                white_knights,
-                                white_bishops,
-                                white_rooks,
-                                white_queens,
-                                white_king,
-                                is_playing_white,
-                                checking_piece,
+                            is_checkmate, in_check_allowed_moves = (
+                                check_horizontal_piece_blocking(
+                                    black_pawns,
+                                    black_knights,
+                                    black_bishops,
+                                    black_rooks,
+                                    black_queens,
+                                    black_king,
+                                    white_pawns,
+                                    white_knights,
+                                    white_bishops,
+                                    white_rooks,
+                                    white_queens,
+                                    white_king,
+                                    is_playing_white,
+                                    in_check_allowed_moves,
+                                    checking_piece,
+                                )
                             )
                         else:
-                            is_checkmate = check_diagonal_piece_blocking(
-                                black_pawns,
-                                black_knights,
-                                black_bishops,
-                                black_rooks,
-                                black_queens,
-                                black_king,
-                                white_pawns,
-                                white_knights,
-                                white_bishops,
-                                white_rooks,
-                                white_queens,
-                                white_king,
-                                is_playing_white,
-                                checking_piece,
+                            is_checkmate, in_check_allowed_moves = (
+                                check_diagonal_piece_blocking(
+                                    black_pawns,
+                                    black_knights,
+                                    black_bishops,
+                                    black_rooks,
+                                    black_queens,
+                                    black_king,
+                                    white_pawns,
+                                    white_knights,
+                                    white_bishops,
+                                    white_rooks,
+                                    white_queens,
+                                    white_king,
+                                    is_playing_white,
+                                    in_check_allowed_moves,
+                                    checking_piece,
+                                )
                             )
 
                         king_moves = allowed_king_moves(
@@ -2743,30 +2957,38 @@ def main():
                         if len(king_moves) != 0:
                             is_checkmate = False
                         king_moves_shadow = king_moves
-                        king_moves_shadow = capturable_king_moves(
-                            white_pawns,
-                            white_knights,
-                            white_bishops,
-                            white_rooks,
-                            white_queens,
-                            white_king,
-                            black_pawns,
-                            black_knights,
-                            black_bishops,
-                            black_rooks,
-                            black_queens,
-                            black_king,
-                            is_playing_white,
-                            king_moves,
-                            king_moves_shadow,
+                        king_moves_shadow, in_check_allowed_moves = (
+                            capturable_king_moves(
+                                white_pawns,
+                                white_knights,
+                                white_bishops,
+                                white_rooks,
+                                white_queens,
+                                white_king,
+                                black_pawns,
+                                black_knights,
+                                black_bishops,
+                                black_rooks,
+                                black_queens,
+                                black_king,
+                                is_playing_white,
+                                in_check_allowed_moves,
+                                king_moves,
+                                king_moves_shadow,
+                            )
                         )
                         if len(king_moves_shadow) == 0:
                             is_checkmate = True
-
                         if is_checkmate:
-                            print("you won")
+                            if is_player_turn:
+                                print("opponent won")
+                            else:
+                                print("you won")
                         else:
-                            print("the opponent isnt checkmate")
+                            if is_player_turn:
+                                print("the opponent isnt checkmate")
+                            else:
+                                print("you're not in checkmate")
                 else:
                     selected_piece = select_piece(
                         selected_piece,
