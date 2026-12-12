@@ -1,3 +1,5 @@
+import random
+from abc import abstractmethod
 from typing import TYPE_CHECKING, Any
 
 import pygame as pg
@@ -13,6 +15,7 @@ class Square(pg.sprite.Sprite):
         fill: tuple[int, int, int] = (0, 0, 0),
         rank: int = 1,
         file: int = 1,
+        is_playing_white: bool = False,
     ) -> None:
         super().__init__(*groups)
         self.image = pg.Surface((50, 50))
@@ -20,42 +23,80 @@ class Square(pg.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect.left = (file - 1) * 50
         self.rect.top = (rank - 1) * 50
-        self.file = file
-        self.rank = 9 - rank
+        self.file = file if is_playing_white else 9 - file
+        self.rank = 9 - rank if is_playing_white else rank
 
 
-class Pawn(pg.sprite.Sprite):
+class Piece(pg.sprite.Sprite):
     def __init__(
         self,
         *groups: pg.sprite.AbstractGroup[Any],
         image_file: str = "",
         file: int = 1,
         rank: int = 1,
-        is_white: bool = False,
+        is_playing_white: bool = False,
     ) -> None:
         super().__init__(*groups)
-        self.file = file
-        self.rank = rank
-        self.first_move = True
-        self.is_white = is_white
+        self.file = file if is_playing_white else 9 - file
+        self.rank = rank if is_playing_white else 9 - rank
         self.image = pg.image.load(image_file).convert_alpha()
         self.image = pg.transform.scale(self.image, (50, 50))
         self.rect = self.image.get_rect()
-        self.rect.left = (self.file - 1) * 50
-        self.rect.top = (8 - self.rank) * 50
-        self.is_white = is_white
+        self.rect.left = (file - 1) * 50
+        self.rect.top = (8 - rank) * 50
         self.is_pinned: bool = False
+
+    def move(self, move_file: int, move_rank: int, is_playing_white: bool) -> None:
+        self.file = move_file
+        self.rank = move_rank
+        self.rect.left = (self.file - 1 if is_playing_white else 8 - self.file) * 50
+        self.rect.top = (8 - self.rank if is_playing_white else self.rank - 1) * 50
+
+    @abstractmethod
+    def allowed_move(self, move_file: int, move_rank: int) -> bool:
+        pass
+
+    @abstractmethod
+    def allowed_take(self, move_file: int, move_rank: int) -> bool:
+        pass
+
+
+class Pawn(Piece):
+    def __init__(
+        self,
+        *groups: pg.sprite.AbstractGroup[Any],
+        image_file: str = "",
+        file: int = 1,
+        rank: int = 1,
+        is_white_piece: bool = False,
+        is_playing_white: bool = False,
+    ) -> None:
+        super().__init__(
+            *groups,
+            image_file=image_file,
+            file=file,
+            rank=rank,
+            is_playing_white=is_playing_white,
+        )
+        self.is_playing_white = is_playing_white
         self.is_en_passant: bool = False
+        self.is_white_piece: bool = is_white_piece
+        self.first_move = True
+
+    def move(self, move_file: int, move_rank: int, is_playing_white: bool) -> None:
+        if self.first_move:
+            self.first_move = False
+        super().move(move_file, move_rank, is_playing_white)
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
         return (
-            not self.is_white
+            not self.is_white_piece
             and (
                 (self.first_move and move_rank == self.rank - 2)
                 or move_rank == self.rank - 1
             )
             or (
-                self.is_white
+                self.is_white_piece
                 and (
                     (self.first_move and move_rank == self.rank + 2)
                     or move_rank == self.rank + 1
@@ -63,38 +104,29 @@ class Pawn(pg.sprite.Sprite):
             )
         ) and move_file == self.file
 
-    def move(self, move_file: int, move_rank: int) -> None:
-        if self.first_move:
-            self.first_move = False
-        self.file = move_file
-        self.rank = move_rank
-        self.rect.left = (self.file - 1) * 50
-        self.rect.top = (8 - self.rank) * 50
-
     def allowed_take(self, move_file: int, move_rank: int) -> bool:
         return (
-            (self.is_white and move_rank == self.rank + 1)
-            or (not self.is_white and move_rank == self.rank - 1)
+            (self.is_playing_white and move_rank == self.rank + 1)
+            or (not self.is_playing_white and move_rank == self.rank - 1)
         ) and (move_file - 1 == self.file or move_file + 1 == self.file)
 
 
-class Knight(pg.sprite.Sprite):
+class Knight(Piece):
     def __init__(
         self,
         *groups: pg.sprite.AbstractGroup[Any],
         image_file: str = "",
         file: int = 1,
         rank: int = 1,
+        is_playing_white: bool = False,
     ) -> None:
-        super().__init__(*groups)
-        self.file = file
-        self.rank = rank
-        self.image = pg.image.load(image_file).convert_alpha()
-        self.image = pg.transform.scale(self.image, (50, 50))
-        self.rect = self.image.get_rect()
-        self.rect.left = (self.file - 1) * 50
-        self.rect.top = (8 - self.rank) * 50
-        self.is_pinned = False
+        super().__init__(
+            *groups,
+            image_file=image_file,
+            file=file,
+            rank=rank,
+            is_playing_white=is_playing_white,
+        )
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
         return (
@@ -116,73 +148,59 @@ class Knight(pg.sprite.Sprite):
             )
         )
 
-    def move(self, move_file: int, move_rank: int) -> None:
-        self.file = move_file
-        self.rank = move_rank
-        self.rect.left = (self.file - 1) * 50
-        self.rect.top = (8 - self.rank) * 50
-
     def allowed_take(self, move_file: int, move_rank: int) -> bool:
         return self.allowed_move(move_file, move_rank)
 
 
-class Bishop(pg.sprite.Sprite):
+class Bishop(Piece):
     def __init__(
         self,
         *groups: pg.sprite.AbstractGroup[Any],
         image_file: str = "",
         file: int = 1,
         rank: int = 1,
+        is_playing_white: bool = False,
     ) -> None:
-        super().__init__(*groups)
-        self.file = file
-        self.rank = rank
-        self.image = pg.image.load(image_file).convert_alpha()
-        self.image = pg.transform.scale(self.image, (50, 50))
-        self.rect = self.image.get_rect()
-        self.rect.left = (self.file - 1) * 50
-        self.rect.top = (8 - self.rank) * 50
-        self.is_pinned = False
+        super().__init__(
+            *groups,
+            image_file=image_file,
+            file=file,
+            rank=rank,
+            is_playing_white=is_playing_white,
+        )
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
         return abs(move_file - self.file) == abs(move_rank - self.rank)
 
-    def move(self, move_file: int, move_rank: int) -> None:
-        self.file = move_file
-        self.rank = move_rank
-        self.rect.left = (self.file - 1) * 50
-        self.rect.top = (8 - self.rank) * 50
-
     def allowed_take(self, move_file: int, move_rank: int) -> bool:
         return self.allowed_move(move_file, move_rank)
 
 
-class Rook(pg.sprite.Sprite):
+class Rook(Piece):
     def __init__(
         self,
         *groups: pg.sprite.AbstractGroup[Any],
         image_file: str = "",
         file: int = 1,
         rank: int = 1,
+        is_playing_white: bool = False,
     ) -> None:
-        super().__init__(*groups)
-        self.file = file
-        self.rank = rank
-        self.image = pg.image.load(image_file).convert_alpha()
-        self.image = pg.transform.scale(self.image, (50, 50))
-        self.rect = self.image.get_rect()
-        self.rect.left = (self.file - 1) * 50
-        self.rect.top = (8 - self.rank) * 50
-        self.is_pinned = False
+        super().__init__(
+            *groups,
+            image_file=image_file,
+            file=file,
+            rank=rank,
+            is_playing_white=is_playing_white,
+        )
+        self.first_move = True
+
+    def move(self, move_file: int, move_rank: int, is_playing_white: bool) -> None:
+        if self.first_move:
+            self.first_move = False
+        super().move(move_file, move_rank, is_playing_white)
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
         return move_file == self.file or move_rank == self.rank
-
-    def move(self, move_file: int, move_rank: int) -> None:
-        self.file = move_file
-        self.rank = move_rank
-        self.rect.left = (self.file - 1) * 50
-        self.rect.top = (8 - self.rank) * 50
 
     def allowed_take(self, move_file: int, move_rank: int) -> bool:
         return self.allowed_move(move_file, move_rank)
@@ -195,59 +213,52 @@ class Queen(Rook, Bishop):
         image_file: str = "",
         file: int = 1,
         rank: int = 1,
+        is_playing_white: bool = False,
     ) -> None:
-        pg.sprite.Sprite.__init__(self, *groups)
-        self.file = file
-        self.rank = rank
-        self.image = pg.image.load(image_file).convert_alpha()
-        self.image = pg.transform.scale(self.image, (50, 50))
-        self.rect = self.image.get_rect()
-        self.rect.left = (self.file - 1) * 50
-        self.rect.top = (8 - self.rank) * 50
-        self.is_pinned = False
+        Piece.__init__(
+            self,
+            *groups,
+            image_file=image_file,
+            file=file,
+            rank=rank,
+            is_playing_white=is_playing_white,
+        )
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
         return Rook.allowed_move(self, move_file, move_rank) or Bishop.allowed_move(
             self, move_file, move_rank
         )
 
-    def move(self, move_file: int, move_rank: int) -> None:
-        self.file = move_file
-        self.rank = move_rank
-        self.rect.left = (self.file - 1) * 50
-        self.rect.top = (8 - self.rank) * 50
-
     def allowed_take(self, move_file: int, move_rank: int) -> bool:
         return self.allowed_move(move_file, move_rank)
 
 
-class King(pg.sprite.Sprite):
+class King(Piece):
     def __init__(
         self,
         *groups: pg.sprite.AbstractGroup[Any],
         image_file: str = "",
         file: int = 1,
         rank: int = 1,
-        is_white: bool = False,
+        is_playing_white: bool = False,
     ) -> None:
-        super().__init__(*groups)
-        self.file = file
-        self.rank = rank
-        self.image = pg.image.load(image_file).convert_alpha()
-        self.image = pg.transform.scale(self.image, (50, 50))
-        self.rect = self.image.get_rect()
-        self.rect.left = (self.file - 1) * 50
-        self.rect.top = (8 - self.rank) * 50
-        self.is_white = False
+        super().__init__(
+            *groups,
+            image_file=image_file,
+            file=file,
+            rank=rank,
+            is_playing_white=is_playing_white,
+        )
+        self.is_playing_white = is_playing_white
+        self.first_move = True
+
+    def move(self, move_file: int, move_rank: int, is_playing_white: bool) -> None:
+        if self.first_move:
+            self.first_move = False
+        super().move(move_file, move_rank, is_playing_white)
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
         return abs(move_file - self.file) <= 1 and abs(move_rank - self.rank) <= 1
-
-    def move(self, move_file: int, move_rank: int) -> None:
-        self.file = move_file
-        self.rank = move_rank
-        self.rect.left = (self.file - 1) * 50
-        self.rect.top = (8 - self.rank) * 50
 
     def allowed_take(self, move_file: int, move_rank: int) -> bool:
         return self.allowed_move(move_file, move_rank)
@@ -270,28 +281,56 @@ else:
 
 
 class Squares(_SquareGroupBase):
-    def __init__(self) -> None:
+    def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
         for rank in range(1, 9):
             for file in range(1, 9):
                 if rank % 2 == 0:
                     if file % 2 == 0:
                         self.add(
-                            Square(self, fill=(255, 255, 255), file=file, rank=rank)
+                            Square(
+                                self,
+                                fill=(255, 255, 255) if is_playing_white else (0, 0, 0),
+                                file=file,
+                                rank=rank,
+                                is_playing_white=is_playing_white,
+                            )
                         )
                     else:
-                        self.add(Square(self, fill=(0, 0, 0), file=file, rank=rank))
+                        self.add(
+                            Square(
+                                self,
+                                fill=(0, 0, 0) if is_playing_white else (255, 255, 255),
+                                file=file,
+                                rank=rank,
+                                is_playing_white=is_playing_white,
+                            )
+                        )
                 else:
                     if file % 2 == 0:
-                        self.add(Square(self, fill=(0, 0, 0), file=file, rank=rank))
+                        self.add(
+                            Square(
+                                self,
+                                fill=(0, 0, 0) if is_playing_white else (255, 255, 255),
+                                file=file,
+                                rank=rank,
+                                is_playing_white=is_playing_white,
+                            )
+                        )
                     else:
                         self.add(
-                            Square(self, fill=(255, 255, 255), file=file, rank=rank)
+                            Square(
+                                self,
+                                fill=(255, 255, 255) if is_playing_white else (0, 0, 0),
+                                file=file,
+                                rank=rank,
+                                is_playing_white=is_playing_white,
+                            )
                         )
 
 
 class WhitePawns(_PawnGroupBase):
-    def __init__(self) -> None:
+    def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
         for file in range(1, 9):
             self.add(
@@ -299,51 +338,74 @@ class WhitePawns(_PawnGroupBase):
                     self,
                     image_file="assets/w_pawn_png_128px.png",
                     file=file,
-                    rank=2,
-                    is_white=True,
+                    rank=2 if is_playing_white else 7,
+                    is_white_piece=True,
+                    is_playing_white=is_playing_white,
                 )
             )
 
 
 class WhiteKnights(_KnightGroupBase):
-    def __init__(self) -> None:
+    def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
         for file in [2, 7]:
             self.add(
                 Knight(
-                    self, image_file="assets/w_knight_png_128px.png", file=file, rank=1
+                    self,
+                    image_file="assets/w_knight_png_128px.png",
+                    file=file,
+                    rank=1 if is_playing_white else 8,
+                    is_playing_white=is_playing_white,
                 )
             )
 
 
 class WhiteBishops(_BishopGroupBase):
-    def __init__(self) -> None:
+    def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
         for file in [3, 6]:
             self.add(
                 Bishop(
-                    self, image_file="assets/w_bishop_png_128px.png", file=file, rank=1
+                    self,
+                    image_file="assets/w_bishop_png_128px.png",
+                    file=file,
+                    rank=1 if is_playing_white else 8,
+                    is_playing_white=is_playing_white,
                 )
             )
 
 
 class WhiteRooks(_RookGroupBase):
-    def __init__(self) -> None:
+    def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
         for file in [1, 8]:
             self.add(
-                Rook(self, image_file="assets/w_rook_png_128px.png", file=file, rank=1)
+                Rook(
+                    self,
+                    image_file="assets/w_rook_png_128px.png",
+                    file=file,
+                    rank=1 if is_playing_white else 8,
+                    is_playing_white=is_playing_white,
+                )
             )
 
 
 class WhiteQueens(_QueenGroupBase):
-    def __init__(self) -> None:
+    def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
-        self.add(Queen(self, image_file="assets/w_queen_png_128px.png", file=4, rank=1))
+        self.add(
+            Queen(
+                self,
+                image_file="assets/w_queen_png_128px.png",
+                file=4,
+                rank=1 if is_playing_white else 8,
+                is_playing_white=is_playing_white,
+            )
+        )
 
 
 class BlackPawns(_PawnGroupBase):
-    def __init__(self) -> None:
+    def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
         for file in range(1, 9):
             self.add(
@@ -351,50 +413,72 @@ class BlackPawns(_PawnGroupBase):
                     self,
                     image_file="assets/b_pawn_png_128px.png",
                     file=file,
-                    rank=7,
-                    is_white=False,
+                    rank=7 if is_playing_white else 2,
+                    is_white_piece=False,
+                    is_playing_white=is_playing_white,
                 )
             )
 
 
 class BlackKnights(_KnightGroupBase):
-    def __init__(self) -> None:
+    def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
         for file in [2, 7]:
             self.add(
                 Knight(
-                    self, image_file="assets/b_knight_png_128px.png", file=file, rank=8
+                    self,
+                    image_file="assets/b_knight_png_128px.png",
+                    file=file,
+                    rank=8 if is_playing_white else 1,
+                    is_playing_white=is_playing_white,
                 )
             )
 
 
 class BlackBishops(_BishopGroupBase):
-    def __init__(self) -> None:
+    def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
         for file in [3, 6]:
             self.add(
                 Bishop(
-                    self, image_file="assets/b_bishop_png_128px.png", file=file, rank=8
+                    self,
+                    image_file="assets/b_bishop_png_128px.png",
+                    file=file,
+                    rank=8 if is_playing_white else 1,
+                    is_playing_white=is_playing_white,
                 )
             )
 
 
 class BlackRooks(_RookGroupBase):
-    def __init__(self) -> None:
+    def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
         for file in [1, 8]:
             self.add(
-                Rook(self, image_file="assets/b_rook_png_128px.png", file=file, rank=8)
+                Rook(
+                    self,
+                    image_file="assets/b_rook_png_128px.png",
+                    file=file,
+                    rank=8 if is_playing_white else 1,
+                    is_playing_white=is_playing_white,
+                )
             )
 
 
 class BlackQueens(_QueenGroupBase):
-    def __init__(self) -> None:
+    def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
-        self.add(Queen(self, image_file="assets/b_queen_png_128px.png", file=4, rank=8))
+        self.add(
+            Queen(
+                self,
+                image_file="assets/b_queen_png_128px.png",
+                file=4,
+                rank=8 if is_playing_white else 1,
+                is_playing_white=is_playing_white,
+            )
+        )
 
 
-Piece = Pawn | Knight | Bishop | Rook | Queen | King
 TakeablePiece = Pawn | Knight | Bishop | Rook | Queen
 TakeablePieceGroup = (
     BlackPawns
@@ -2480,31 +2564,40 @@ def check_diag_pin(
 
 
 def main():
+    # todo castling
+    # todo promotions
     pg.init()
     screen = pg.display.set_mode((WIDTH, HEIGHT))
     selected_piece: None | Piece = None
-    squares = Squares()
-    white_pawns = WhitePawns()
-    white_knights = WhiteKnights()
-    white_bishops = WhiteBishops()
-    white_rooks = WhiteRooks()
-    white_queens = WhiteQueens()
-    white_king = King(
-        image_file="assets/w_king_png_128px.png", file=5, rank=1, is_white=True
-    )
-    black_pawns = BlackPawns()
-    black_knights = BlackKnights()
-    black_bishops = BlackBishops()
-    black_rooks = BlackRooks()
-    black_queens = BlackQueens()
-    black_king = King(
-        image_file="assets/b_king_png_128px.png", file=5, rank=8, is_white=False
-    )
     game_running = True
     is_check = False
     is_checkmate = False
-    is_player_turn = True
-    is_playing_white = True  # TODO need to make it 50/50 later
+    is_playing_white = random.choice([True, False])
+    is_player_turn = is_playing_white
+
+    squares = Squares(is_playing_white)
+    white_pawns = WhitePawns(is_playing_white)
+    white_knights = WhiteKnights(is_playing_white)
+    white_bishops = WhiteBishops(is_playing_white)
+    white_rooks = WhiteRooks(is_playing_white)
+    white_queens = WhiteQueens(is_playing_white)
+    white_king = King(
+        image_file="assets/w_king_png_128px.png",
+        file=5,
+        rank=1 if is_playing_white else 8,
+        is_playing_white=is_playing_white,
+    )
+    black_pawns = BlackPawns(is_playing_white)
+    black_knights = BlackKnights(is_playing_white)
+    black_bishops = BlackBishops(is_playing_white)
+    black_rooks = BlackRooks(is_playing_white)
+    black_queens = BlackQueens(is_playing_white)
+    black_king = King(
+        image_file="assets/b_king_png_128px.png",
+        file=5,
+        rank=8 if is_playing_white else 1,
+        is_playing_white=is_playing_white,
+    )
     in_check_allowed_moves: list[tuple[Piece, tuple[int, int]]] = []
     while game_running:
         for event in pg.event.get():
@@ -2519,7 +2612,7 @@ def main():
                                 or selected_piece in white_rooks
                                 or selected_piece in white_queens
                                 or isinstance(selected_piece, King)
-                                and not selected_piece.is_white
+                                and not selected_piece.is_playing_white
                             ):
                                 print("choose white pieces only")
                                 selected_piece = None
@@ -2532,7 +2625,7 @@ def main():
                                 or selected_piece in black_rooks
                                 or selected_piece in black_queens
                                 or isinstance(selected_piece, King)
-                                and selected_piece.is_white
+                                and selected_piece.is_playing_white
                             ):
                                 print("choose black pieces only")
                                 selected_piece = None
@@ -2546,28 +2639,26 @@ def main():
                                 or selected_piece in black_rooks
                                 or selected_piece in black_queens
                                 or isinstance(selected_piece, King)
-                                and selected_piece.is_white
+                                and selected_piece.is_playing_white
                             ):
                                 print("choose black pieces only")
                                 selected_piece = None
                                 continue
                         else:
-                            if (
+                            if not (
                                 selected_piece in white_pawns
                                 or selected_piece in white_knights
                                 or selected_piece in white_bishops
                                 or selected_piece in white_rooks
                                 or selected_piece in white_queens
                                 or isinstance(selected_piece, King)
-                                and selected_piece.is_white
+                                and selected_piece.is_playing_white
                             ):
                                 print("choose white pieces only")
                                 selected_piece = None
                                 continue
                     if (
-                        isinstance(
-                            selected_piece, (Pawn, Knight, Bishop, Rook, Queen)
-                        )
+                        isinstance(selected_piece, (Pawn, Knight, Bishop, Rook, Queen))
                         and selected_piece.is_pinned
                     ):
                         selected_piece = None
@@ -2580,31 +2671,32 @@ def main():
                             move_rank = square.rank
                             break
 
-                    if selected_piece not in [
-                        in_check_allowed_move[0]
-                        for in_check_allowed_move in in_check_allowed_moves
-                    ] or (move_file, move_rank) not in [
-                        in_check_allowed_move[1]
-                        for in_check_allowed_move in in_check_allowed_moves
-                    ]:
-                        selected_piece = None
-                        continue
-                    else:
-                        not_allowed_move = False
-                        for (
-                            saving_piece,
-                            in_check_allowed_move,
-                        ) in in_check_allowed_moves:
-                            if (
-                                selected_piece == saving_piece
-                                and (move_file, move_rank) != in_check_allowed_move
-                            ):
-                                selected_piece = None
-                                not_allowed_move = True
-                                break
-                        if not_allowed_move:
+                    if is_check:
+                        if selected_piece not in [
+                            in_check_allowed_move[0]
+                            for in_check_allowed_move in in_check_allowed_moves
+                        ] or (move_file, move_rank) not in [
+                            in_check_allowed_move[1]
+                            for in_check_allowed_move in in_check_allowed_moves
+                        ]:
+                            selected_piece = None
                             continue
-                    assert selected_piece is not None
+                        else:
+                            not_allowed_move = False
+                            for (
+                                saving_piece,
+                                in_check_allowed_move,
+                            ) in in_check_allowed_moves:
+                                if (
+                                    selected_piece == saving_piece
+                                    and (move_file, move_rank) != in_check_allowed_move
+                                ):
+                                    selected_piece = None
+                                    not_allowed_move = True
+                                    break
+                            if not_allowed_move:
+                                continue
+                        assert selected_piece is not None
 
                     is_taking, taken_piece, taken_piece_group = check_is_taking(
                         black_pawns,
@@ -2650,7 +2742,7 @@ def main():
                                 taken_piece_group.remove(taken_piece)
                             case _:
                                 pass
-                        selected_piece.move(move_file, move_rank)
+                        selected_piece.move(move_file, move_rank, is_playing_white)
                         is_player_turn = not is_player_turn
                     elif selected_piece.allowed_move(move_file, move_rank):
                         is_moving_occupied = check_moving_occupied(
@@ -2769,7 +2861,7 @@ def main():
                         print(
                             f"moving ({selected_piece.file}, {selected_piece.rank}) to ({move_file}, {move_rank})"
                         )
-                        selected_piece.move(move_file, move_rank)
+                        selected_piece.move(move_file, move_rank, is_playing_white)
                         is_player_turn = not is_player_turn
                     else:
                         print(
