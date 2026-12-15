@@ -258,7 +258,12 @@ class King(Piece):
         super().move(move_file, move_rank, is_playing_white)
 
     def allowed_move(self, move_file: int, move_rank: int) -> bool:
-        return abs(move_file - self.file) <= 1 and abs(move_rank - self.rank) <= 1
+        return (
+            abs(move_file - self.file) <= 1
+            and abs(move_rank - self.rank) <= 1
+            or self.first_move
+            and abs(move_file - self.file) == 2
+        )
 
     def allowed_take(self, move_file: int, move_rank: int) -> bool:
         return self.allowed_move(move_file, move_rank)
@@ -343,16 +348,6 @@ class WhitePawns(_PawnGroupBase):
         #             is_playing_white=is_playing_white,
         #         )
         #     )
-        self.add(
-            Pawn(
-                self,
-                image_file="assets/w_pawn_png_128px.png",
-                file=8,
-                rank=7,
-                is_white_piece=True,
-                is_playing_white=is_playing_white,
-            )
-        )
 
 
 class WhiteKnights(_KnightGroupBase):
@@ -398,6 +393,15 @@ class WhiteRooks(_RookGroupBase):
         #             is_playing_white=is_playing_white,
         #         )
         #     )
+        self.add(
+            Rook(
+                self,
+                image_file="assets/w_rook_png_128px.png",
+                file=8,
+                rank=1,
+                is_playing_white=is_playing_white,
+            )
+        )
 
 
 class WhiteQueens(_QueenGroupBase):
@@ -2581,7 +2585,6 @@ def draw_promote_modal(screen: pg.Surface, promoting_pawn: Pawn):
     box = pg.Rect(0, 0, 250, 70)
     box.center = screen.get_rect().center
     pg.draw.rect(screen, (45, 48, 62), box, border_radius=8)
-    # pg.draw.rect(screen, (140, 150, 180), box, width=2, border_radius=8)
 
     knight = pg.image.load(
         "assets/w_knight_png_128px.png"
@@ -2619,18 +2622,14 @@ def draw_promote_modal(screen: pg.Surface, promoting_pawn: Pawn):
 
 
 def main():
-    # todo castling
-    # todo promotions
     pg.init()
     screen = pg.display.set_mode((WIDTH, HEIGHT))
     selected_piece: None | Piece = None
     game_running = True
     is_check = False
     is_checkmate = False
-    # is_playing_white = random.choice([True, False])
-    # is_player_turn = is_playing_white
-    is_playing_white = True
-    is_player_turn = True
+    is_playing_white = random.choice([True, False])
+    is_player_turn = is_playing_white
 
     squares = Squares(is_playing_white)
     white_pawns = WhitePawns(is_playing_white)
@@ -2667,9 +2666,10 @@ def main():
                     and event.button == 1
                     and promotion_modal_rects is not None
                 ):
-                    for promotion_modal_piece_i, promotion_modal_piece_rect in enumerate(
-                        promotion_modal_rects
-                    ):
+                    for (
+                        promotion_modal_piece_i,
+                        promotion_modal_piece_rect,
+                    ) in enumerate(promotion_modal_rects):
                         if promotion_modal_piece_rect.collidepoint(event.pos):
                             assert promoting_piece is not None
                             display_promotion_modal = False
@@ -2937,6 +2937,238 @@ def main():
                                 )
                                 selected_piece = None
                                 continue
+
+                            if (
+                                isinstance(selected_piece, King)
+                                and abs(move_file - selected_piece.file) == 2
+                            ):
+                                is_blocked = False
+                                if selected_piece.file < move_file:
+                                    if is_playing_white:
+                                        for white_pawn in white_pawns:
+                                            if (
+                                                white_pawn.file == 6
+                                                and white_pawn.rank == 1
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for white_knight in white_knights:
+                                            if (
+                                                white_knight.file == 6
+                                                and white_knight.rank == 1
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for white_bishop in white_bishops:
+                                            if (
+                                                white_bishop.file == 6
+                                                and white_bishop.rank == 1
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for white_queen in white_queens:
+                                            if (
+                                                white_queen.file == 6
+                                                and white_queen.rank == 1
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for white_rook in white_rooks:
+                                            if (
+                                                white_rook.file == 8
+                                                and white_rook.first_move
+                                            ):
+                                                white_rook.move(6, 1, is_playing_white)
+                                                break
+                                            elif (
+                                                white_rook.file == 6
+                                                and white_rook.rank == 1
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                    else:
+                                        for black_pawn in black_pawns:
+                                            if (
+                                                black_pawn.file == 6
+                                                and black_pawn.rank == 8
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for black_knight in black_knights:
+                                            if (
+                                                black_knight.file == 6
+                                                and black_knight.rank == 8
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for black_bishop in black_bishops:
+                                            if (
+                                                black_bishop.file == 6
+                                                and black_bishop.rank == 8
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for black_queen in black_queens:
+                                            if (
+                                                black_queen.file == 6
+                                                and black_queen.rank == 8
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for black_rook in black_rooks:
+                                            if (
+                                                black_rook.file == 8
+                                                and black_rook.first_move
+                                            ):
+                                                black_rook.move(6, 8, is_playing_white)
+                                                break
+                                            elif (
+                                                black_rook.file == 6
+                                                and black_rook.rank == 8
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                elif selected_piece.file > move_file:
+                                    if is_playing_white:
+                                        for white_pawn in white_pawns:
+                                            if (
+                                                white_pawn.file == 4
+                                                and white_pawn.rank == 1
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for white_knight in white_knights:
+                                            if (
+                                                white_knight.file == 4
+                                                and white_knight.rank == 1
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for white_bishop in white_bishops:
+                                            if (
+                                                white_bishop.file == 4
+                                                and white_bishop.rank == 1
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for white_queen in white_queens:
+                                            if (
+                                                white_queen.file == 4
+                                                and white_queen.rank == 1
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for white_rook in white_rooks:
+                                            if (
+                                                white_rook.file == 1
+                                                and white_rook.first_move
+                                            ):
+                                                white_rook.move(4, 1, is_playing_white)
+                                                break
+                                            elif (
+                                                white_rook.file == 4
+                                                and white_rook.rank == 1
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                        if is_blocked:
+                                            continue
+                                    else:
+                                        for black_pawn in black_pawns:
+                                            if (
+                                                black_pawn.file == 4
+                                                and black_pawn.rank == 8
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for black_knight in black_knights:
+                                            if (
+                                                black_knight.file == 4
+                                                and black_knight.rank == 8
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for black_bishop in black_bishops:
+                                            if (
+                                                black_bishop.file == 4
+                                                and black_bishop.rank == 8
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for black_queen in black_queens:
+                                            if (
+                                                black_queen.file == 4
+                                                and black_queen.rank == 8
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                                break
+                                        if is_blocked:
+                                            continue
+                                        for black_rook in black_rooks:
+                                            if (
+                                                black_rook.file == 8
+                                                and black_rook.first_move
+                                            ):
+                                                black_rook.move(4, 8, is_playing_white)
+                                                break
+                                            elif (
+                                                black_rook.file == 4
+                                                and black_rook.rank == 8
+                                            ):
+                                                selected_piece = None
+                                                is_blocked = True
+                                        if is_blocked:
+                                            continue
+
                             is_moving_blocked = False
                             if isinstance(selected_piece, (Bishop, Queen)):
                                 is_moving_blocked = check_diag(
