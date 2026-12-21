@@ -337,160 +337,152 @@ class Squares(_SquareGroupBase):
 class WhitePawns(_PawnGroupBase):
     def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
-        # for file in range(1, 9):
-        #     self.add(
-        #         Pawn(
-        #             self,
-        #             image_file="assets/w_pawn_png_128px.png",
-        #             file=file,
-        #             rank=2 if is_playing_white else 7,
-        #             is_white_piece=True,
-        #             is_playing_white=is_playing_white,
-        #         )
-        #     )
+        for file in range(1, 9):
+            self.add(
+                Pawn(
+                    self,
+                    image_file="assets/w_pawn_png_128px.png",
+                    file=file,
+                    rank=2 if is_playing_white else 7,
+                    is_white_piece=True,
+                    is_playing_white=is_playing_white,
+                )
+            )
 
 
 class WhiteKnights(_KnightGroupBase):
     def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
-        # for file in [2, 7]:
-        #     self.add(
-        #         Knight(
-        #             self,
-        #             image_file="assets/w_knight_png_128px.png",
-        #             file=file,
-        #             rank=1 if is_playing_white else 8,
-        #             is_playing_white=is_playing_white,
-        #         )
-        #     )
+        for file in [2, 7]:
+            self.add(
+                Knight(
+                    self,
+                    image_file="assets/w_knight_png_128px.png",
+                    file=file,
+                    rank=1 if is_playing_white else 8,
+                    is_playing_white=is_playing_white,
+                )
+            )
 
 
 class WhiteBishops(_BishopGroupBase):
     def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
-        # for file in [3, 6]:
-        #     self.add(
-        #         Bishop(
-        #             self,
-        #             image_file="assets/w_bishop_png_128px.png",
-        #             file=file,
-        #             rank=1 if is_playing_white else 8,
-        #             is_playing_white=is_playing_white,
-        #         )
-        #     )
+        for file in [3, 6]:
+            self.add(
+                Bishop(
+                    self,
+                    image_file="assets/w_bishop_png_128px.png",
+                    file=file,
+                    rank=1 if is_playing_white else 8,
+                    is_playing_white=is_playing_white,
+                )
+            )
+
 
 
 class WhiteRooks(_RookGroupBase):
     def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
-        # for file in [1, 8]:
-        #     self.add(
-        #         Rook(
-        #             self,
-        #             image_file="assets/w_rook_png_128px.png",
-        #             file=file,
-        #             rank=1 if is_playing_white else 8,
-        #             is_playing_white=is_playing_white,
-        #         )
-        #     )
-        self.add(
-            Rook(
-                self,
-                image_file="assets/w_rook_png_128px.png",
-                file=8,
-                rank=1,
-                is_playing_white=is_playing_white,
+        for file in [1, 8]:
+            self.add(
+                Rook(
+                    self,
+                    image_file="assets/w_rook_png_128px.png",
+                    file=file,
+                    rank=1 if is_playing_white else 8,
+                    is_playing_white=is_playing_white,
+                )
             )
-        )
 
 
 class WhiteQueens(_QueenGroupBase):
     def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
-        # self.add(
-        #     Queen(
-        #         self,
-        #         image_file="assets/w_queen_png_128px.png",
-        #         file=4,
-        #         rank=1 if is_playing_white else 8,
-        #         is_playing_white=is_playing_white,
-        #     )
-        # )
+        self.add(
+            Queen(
+                self,
+                image_file="assets/w_queen_png_128px.png",
+                file=4,
+                rank=1 if is_playing_white else 8,
+                is_playing_white=is_playing_white,
+            )
+        )
 
 
 class BlackPawns(_PawnGroupBase):
     def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
-        # for file in range(1, 9):
-        #     self.add(
-        #         Pawn(
-        #             self,
-        #             image_file="assets/b_pawn_png_128px.png",
-        #             file=file,
-        #             rank=7 if is_playing_white else 2,
-        #             is_white_piece=False,
-        #             is_playing_white=is_playing_white,
-        #         )
-        #     )
+        for file in range(1, 9):
+            self.add(
+                Pawn(
+                    self,
+                    image_file="assets/b_pawn_png_128px.png",
+                    file=file,
+                    rank=7 if is_playing_white else 2,
+                    is_white_piece=False,
+                    is_playing_white=is_playing_white,
+                )
+            )
 
 
 class BlackKnights(_KnightGroupBase):
     def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
-        # for file in [2, 7]:
-        #     self.add(
-        #         Knight(
-        #             self,
-        #             image_file="assets/b_knight_png_128px.png",
-        #             file=file,
-        #             rank=8 if is_playing_white else 1,
-        #             is_playing_white=is_playing_white,
-        #         )
-        #     )
+        for file in [2, 7]:
+            self.add(
+                Knight(
+                    self,
+                    image_file="assets/b_knight_png_128px.png",
+                    file=file,
+                    rank=8 if is_playing_white else 1,
+                    is_playing_white=is_playing_white,
+                )
+            )
 
 
 class BlackBishops(_BishopGroupBase):
     def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
-        # for file in [3, 6]:
-        #     self.add(
-        #         Bishop(
-        #             self,
-        #             image_file="assets/b_bishop_png_128px.png",
-        #             file=file,
-        #             rank=8 if is_playing_white else 1,
-        #             is_playing_white=is_playing_white,
-        #         )
-        #     )
+        for file in [3, 6]:
+            self.add(
+                Bishop(
+                    self,
+                    image_file="assets/b_bishop_png_128px.png",
+                    file=file,
+                    rank=8 if is_playing_white else 1,
+                    is_playing_white=is_playing_white,
+                )
+            )
 
 
 class BlackRooks(_RookGroupBase):
     def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
-        # for file in [1, 8]:
-        #     self.add(
-        #         Rook(
-        #             self,
-        #             image_file="assets/b_rook_png_128px.png",
-        #             file=file,
-        #             rank=8 if is_playing_white else 1,
-        #             is_playing_white=is_playing_white,
-        #         )
-        #     )
+        for file in [1, 8]:
+            self.add(
+                Rook(
+                    self,
+                    image_file="assets/b_rook_png_128px.png",
+                    file=file,
+                    rank=8 if is_playing_white else 1,
+                    is_playing_white=is_playing_white,
+                )
+            )
 
 
 class BlackQueens(_QueenGroupBase):
     def __init__(self, is_playing_white: bool) -> None:
         super().__init__()
-        # self.add(
-        #     Queen(
-        #         self,
-        #         image_file="assets/b_queen_png_128px.png",
-        #         file=4,
-        #         rank=8 if is_playing_white else 1,
-        #         is_playing_white=is_playing_white,
-        #     )
-        # )
+        self.add(
+            Queen(
+                self,
+                image_file="assets/b_queen_png_128px.png",
+                file=4,
+                rank=8 if is_playing_white else 1,
+                is_playing_white=is_playing_white,
+            )
+        )
 
 
 TakeablePiece = Pawn | Knight | Bishop | Rook | Queen
@@ -2621,14 +2613,777 @@ def draw_promote_modal(screen: pg.Surface, promoting_pawn: Pawn):
     return knight_rect, bishop_rect, rook_rect, queen_rect
 
 
+def check_blocked(
+    is_blocking: bool,
+    is_check: bool,
+    is_playing_white: bool,
+    is_player_turn: bool,
+    white_pawns: WhitePawns,
+    white_knights: WhiteKnights,
+    white_bishops: WhiteBishops,
+    white_rooks: WhiteRooks,
+    white_queens: WhiteQueens,
+    white_king: King,
+    black_pawns: BlackPawns,
+    black_knights: BlackKnights,
+    black_bishops: BlackBishops,
+    black_rooks: BlackRooks,
+    black_queens: BlackQueens,
+    black_king: King,
+    checking_piece: TakeablePiece,
+):
+    if is_player_turn:
+        if is_playing_white:
+            if checking_piece.file == white_king.file:
+                for white_pawn in white_pawns:
+                    if (
+                        abs(white_pawn.rank - checking_piece.rank)
+                        > abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank < checking_piece.rank
+                        or abs(white_pawn.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_knight in white_knights:
+                    if (
+                        abs(white_knight.rank - checking_piece.rank)
+                        > abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank < checking_piece.rank
+                        or abs(white_knight.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_bishop in white_bishops:
+                    if (
+                        abs(white_bishop.rank - checking_piece.rank)
+                        > abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank < checking_piece.rank
+                        or abs(white_bishop.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_rook in white_rooks:
+                    if (
+                        abs(white_rook.rank - checking_piece.rank)
+                        > abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank < checking_piece.rank
+                        or abs(white_rook.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_queen in white_queens:
+                    if (
+                        abs(white_queen.rank - checking_piece.rank)
+                        > abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank < checking_piece.rank
+                        or abs(white_queen.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+            elif checking_piece.rank == white_king.rank:
+                for white_pawn in white_pawns:
+                    if (
+                        abs(white_pawn.file - checking_piece.file)
+                        > abs(white_king.file - checking_piece.file)
+                        and white_king.file < checking_piece.file
+                        or abs(white_pawn.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and white_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_knight in white_knights:
+                    if (
+                        abs(white_knight.file - checking_piece.file)
+                        > abs(white_king.file - checking_piece.file)
+                        and white_king.file < checking_piece.file
+                        or abs(white_knight.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and white_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_bishop in white_bishops:
+                    if (
+                        abs(white_bishop.file - checking_piece.file)
+                        > abs(white_king.file - checking_piece.file)
+                        and white_king.file < checking_piece.file
+                        or abs(white_bishop.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and white_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_rook in white_rooks:
+                    if (
+                        abs(white_rook.file - checking_piece.file)
+                        > abs(white_king.file - checking_piece.file)
+                        and white_king.file < checking_piece.file
+                        or abs(white_rook.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and white_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_queen in white_queens:
+                    if (
+                        abs(white_queen.file - checking_piece.file)
+                        > abs(white_king.file - checking_piece.file)
+                        and white_king.file < checking_piece.file
+                        or abs(white_queen.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and white_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+            else:
+                for white_pawn in white_pawns:
+                    if (
+                        abs(white_pawn.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and abs(white_pawn.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and abs(white_pawn.rank - checking_piece.rank)
+                        == abs(white_pawn.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_knight in white_knights:
+                    if (
+                        abs(white_knight.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and abs(white_knight.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and abs(white_knight.rank - checking_piece.rank)
+                        == abs(white_knight.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_bishop in white_bishops:
+                    if (
+                        abs(white_bishop.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and abs(white_bishop.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and abs(white_bishop.rank - checking_piece.rank)
+                        == abs(white_bishop.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_rook in white_rooks:
+                    if (
+                        abs(white_rook.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and abs(white_rook.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and abs(white_rook.rank - checking_piece.rank)
+                        == abs(white_rook.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_queen in white_queens:
+                    if (
+                        abs(white_queen.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and abs(white_queen.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and abs(white_queen.rank - checking_piece.rank)
+                        == abs(white_queen.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+        else:
+            if checking_piece.file == black_king.file:
+                for black_pawn in black_pawns:
+                    if (
+                        abs(black_pawn.rank - checking_piece.rank)
+                        > abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank < checking_piece.rank
+                        or abs(black_pawn.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_knight in black_knights:
+                    if (
+                        abs(black_knight.rank - checking_piece.rank)
+                        > abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank < checking_piece.rank
+                        or abs(black_knight.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_bishop in black_bishops:
+                    if (
+                        abs(black_bishop.rank - checking_piece.rank)
+                        > abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank < checking_piece.rank
+                        or abs(black_bishop.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_rook in black_rooks:
+                    if (
+                        abs(black_rook.rank - checking_piece.rank)
+                        > abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank < checking_piece.rank
+                        or abs(black_rook.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_queen in black_queens:
+                    if (
+                        abs(black_queen.rank - checking_piece.rank)
+                        > abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank < checking_piece.rank
+                        or abs(black_queen.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+            elif checking_piece.rank == black_king.rank:
+                for black_pawn in black_pawns:
+                    if (
+                        abs(black_pawn.file - checking_piece.file)
+                        > abs(black_king.file - checking_piece.file)
+                        and black_king.file < checking_piece.file
+                        or abs(black_pawn.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and black_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_knight in black_knights:
+                    if (
+                        abs(black_knight.file - checking_piece.file)
+                        > abs(black_king.file - checking_piece.file)
+                        and black_king.file < checking_piece.file
+                        or abs(black_knight.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and black_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_bishop in black_bishops:
+                    if (
+                        abs(black_bishop.file - checking_piece.file)
+                        > abs(black_king.file - checking_piece.file)
+                        and black_king.file < checking_piece.file
+                        or abs(black_bishop.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and black_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_rook in black_rooks:
+                    if (
+                        abs(black_rook.file - checking_piece.file)
+                        > abs(black_king.file - checking_piece.file)
+                        and black_king.file < checking_piece.file
+                        or abs(black_rook.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and black_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_queen in black_queens:
+                    if (
+                        abs(black_queen.file - checking_piece.file)
+                        > abs(black_king.file - checking_piece.file)
+                        and black_king.file < checking_piece.file
+                        or abs(black_queen.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and black_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+            else:
+                for black_pawn in black_pawns:
+                    if (
+                        abs(black_pawn.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and abs(black_pawn.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and abs(black_pawn.rank - checking_piece.rank)
+                        == abs(black_pawn.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_knight in black_knights:
+                    if (
+                        abs(black_knight.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and abs(black_knight.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and abs(black_knight.rank - checking_piece.rank)
+                        == abs(black_knight.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_bishop in black_bishops:
+                    if (
+                        abs(black_bishop.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and abs(black_bishop.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and abs(black_bishop.rank - checking_piece.rank)
+                        == abs(black_bishop.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_rook in black_rooks:
+                    if (
+                        abs(black_rook.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and abs(black_rook.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and abs(black_rook.rank - checking_piece.rank)
+                        == abs(black_rook.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_queen in black_queens:
+                    if (
+                        abs(black_queen.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and abs(black_queen.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and abs(black_queen.rank - checking_piece.rank)
+                        == abs(black_queen.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+    else:
+        if is_playing_white:
+            if checking_piece.file == black_king.file:
+                for black_pawn in black_pawns:
+                    if (
+                        abs(black_pawn.rank - checking_piece.rank)
+                        > abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank < checking_piece.rank
+                        or abs(black_pawn.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_knight in black_knights:
+                    if (
+                        abs(black_knight.rank - checking_piece.rank)
+                        > abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank < checking_piece.rank
+                        or abs(black_knight.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_bishop in black_bishops:
+                    if (
+                        abs(black_bishop.rank - checking_piece.rank)
+                        > abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank < checking_piece.rank
+                        or abs(black_bishop.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_rook in black_rooks:
+                    if (
+                        abs(black_rook.rank - checking_piece.rank)
+                        > abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank < checking_piece.rank
+                        or abs(black_rook.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_queen in black_queens:
+                    if (
+                        abs(black_queen.rank - checking_piece.rank)
+                        > abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank < checking_piece.rank
+                        or abs(black_queen.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and black_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+            elif checking_piece.rank == black_king.rank:
+                for black_pawn in black_pawns:
+                    if (
+                        abs(black_pawn.file - checking_piece.file)
+                        > abs(black_king.file - checking_piece.file)
+                        and black_king.file < checking_piece.file
+                        or abs(black_pawn.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and black_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_knight in black_knights:
+                    if (
+                        abs(black_knight.file - checking_piece.file)
+                        > abs(black_king.file - checking_piece.file)
+                        and black_king.file < checking_piece.file
+                        or abs(black_knight.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and black_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_bishop in black_bishops:
+                    if (
+                        abs(black_bishop.file - checking_piece.file)
+                        > abs(black_king.file - checking_piece.file)
+                        and black_king.file < checking_piece.file
+                        or abs(black_bishop.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and black_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_rook in black_rooks:
+                    if (
+                        abs(black_rook.file - checking_piece.file)
+                        > abs(black_king.file - checking_piece.file)
+                        and black_king.file < checking_piece.file
+                        or abs(black_rook.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and black_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_queen in black_queens:
+                    if (
+                        abs(black_queen.file - checking_piece.file)
+                        > abs(black_king.file - checking_piece.file)
+                        and black_king.file < checking_piece.file
+                        or abs(black_queen.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and black_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+            else:
+                for black_pawn in black_pawns:
+                    if (
+                        abs(black_pawn.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and abs(black_pawn.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and abs(black_pawn.rank - checking_piece.rank)
+                        == abs(black_pawn.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_knight in black_knights:
+                    if (
+                        abs(black_knight.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and abs(black_knight.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and abs(black_knight.rank - checking_piece.rank)
+                        == abs(black_knight.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_bishop in black_bishops:
+                    if (
+                        abs(black_bishop.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and abs(black_bishop.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and abs(black_bishop.rank - checking_piece.rank)
+                        == abs(black_bishop.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_rook in black_rooks:
+                    if (
+                        abs(black_rook.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and abs(black_rook.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and abs(black_rook.rank - checking_piece.rank)
+                        == abs(black_rook.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for black_queen in black_queens:
+                    if (
+                        abs(black_queen.rank - checking_piece.rank)
+                        < abs(black_king.rank - checking_piece.rank)
+                        and abs(black_queen.file - checking_piece.file)
+                        < abs(black_king.file - checking_piece.file)
+                        and abs(black_queen.rank - checking_piece.rank)
+                        == abs(black_queen.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+        else:
+            if checking_piece.file == white_king.file:
+                for white_pawn in white_pawns:
+                    if (
+                        abs(white_pawn.rank - checking_piece.rank)
+                        > abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank < checking_piece.rank
+                        or abs(white_pawn.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_knight in white_knights:
+                    if (
+                        abs(white_knight.rank - checking_piece.rank)
+                        > abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank < checking_piece.rank
+                        or abs(white_knight.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_bishop in white_bishops:
+                    if (
+                        abs(white_bishop.rank - checking_piece.rank)
+                        > abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank < checking_piece.rank
+                        or abs(white_bishop.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_rook in white_rooks:
+                    if (
+                        abs(white_rook.rank - checking_piece.rank)
+                        > abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank < checking_piece.rank
+                        or abs(white_rook.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_queen in white_queens:
+                    if (
+                        abs(white_queen.rank - checking_piece.rank)
+                        > abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank < checking_piece.rank
+                        or abs(white_queen.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and white_king.rank > checking_piece.rank
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+            elif checking_piece.rank == white_king.rank:
+                for white_pawn in white_pawns:
+                    if (
+                        abs(white_pawn.file - checking_piece.file)
+                        > abs(white_king.file - checking_piece.file)
+                        and white_king.file < checking_piece.file
+                        or abs(white_pawn.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and white_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_knight in white_knights:
+                    if (
+                        abs(white_knight.file - checking_piece.file)
+                        > abs(white_king.file - checking_piece.file)
+                        and white_king.file < checking_piece.file
+                        or abs(white_knight.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and white_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_bishop in white_bishops:
+                    if (
+                        abs(white_bishop.file - checking_piece.file)
+                        > abs(white_king.file - checking_piece.file)
+                        and white_king.file < checking_piece.file
+                        or abs(white_bishop.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and white_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_rook in white_rooks:
+                    if (
+                        abs(white_rook.file - checking_piece.file)
+                        > abs(white_king.file - checking_piece.file)
+                        and white_king.file < checking_piece.file
+                        or abs(white_rook.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and white_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_queen in white_queens:
+                    if (
+                        abs(white_queen.file - checking_piece.file)
+                        > abs(white_king.file - checking_piece.file)
+                        and white_king.file < checking_piece.file
+                        or abs(white_queen.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and white_king.file > checking_piece.file
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+            else:
+                for white_pawn in white_pawns:
+                    if (
+                        abs(white_pawn.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and abs(white_pawn.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and abs(white_pawn.rank - checking_piece.rank)
+                        == abs(white_pawn.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_knight in white_knights:
+                    if (
+                        abs(white_knight.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and abs(white_knight.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and abs(white_knight.rank - checking_piece.rank)
+                        == abs(white_knight.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_bishop in white_bishops:
+                    if (
+                        abs(white_bishop.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and abs(white_bishop.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and abs(white_bishop.rank - checking_piece.rank)
+                        == abs(white_bishop.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_rook in white_rooks:
+                    if (
+                        abs(white_rook.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and abs(white_rook.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and abs(white_rook.rank - checking_piece.rank)
+                        == abs(white_rook.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+                for white_queen in white_queens:
+                    if (
+                        abs(white_queen.rank - checking_piece.rank)
+                        < abs(white_king.rank - checking_piece.rank)
+                        and abs(white_queen.file - checking_piece.file)
+                        < abs(white_king.file - checking_piece.file)
+                        and abs(white_queen.rank - checking_piece.rank)
+                        == abs(white_queen.file - checking_piece.file)
+                    ):
+                        is_check = False
+                        is_blocking = True
+                        continue
+    return is_check, is_blocking
+
+
 def main():
+    # todo cant castle if under check
     pg.init()
     screen = pg.display.set_mode((WIDTH, HEIGHT))
     selected_piece: None | Piece = None
     game_running = True
     is_check = False
     is_checkmate = False
-    is_playing_white = random.choice([True, False])
+    # is_playing_white = random.choice([True, False])
+    # is_player_turn = is_playing_white
+    is_playing_white = True
     is_player_turn = is_playing_white
 
     squares = Squares(is_playing_white)
@@ -3352,9 +4107,30 @@ def main():
                                 display_promotion_modal = True
                                 promoting_piece = black_pawn
                                 break
-                        # todo need to check if there is a piece blocking when opponent is in check
 
                         if is_check and checking_piece is not None:
+                            is_blocking = False
+                            is_check, is_blocking = check_blocked(
+                                is_blocking,
+                                is_check,
+                                is_playing_white,
+                                is_player_turn,
+                                white_pawns,
+                                white_knights,
+                                white_bishops,
+                                white_rooks,
+                                white_queens,
+                                white_king,
+                                black_pawns,
+                                black_knights,
+                                black_bishops,
+                                black_rooks,
+                                black_queens,
+                                black_king,
+                                checking_piece,
+                            )
+                            if is_blocking:
+                                continue
                             is_checkmate = True
                             if is_player_turn:
                                 print("you're in check")
